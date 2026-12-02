@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharat Address Card — Urban & Rural: All India Address Reference</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <style>
+    :root {
+      --saffron: #FF9933;
+      --white: #FFFFFF;
+      --green: #138808;
+      --navy: #111827;
+      --slate: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f1f5f9;
+      --yellow: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Top App Header */
+    .app-header {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 4px solid var(--saffron);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .app-header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--yellow);
+      color: #111827;
+      padding: 4px 8px 3px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      min-width: 54px;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lang-control-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-dark {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+    }
+
+    .btn-dark:hover {
+      background: #475569;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    select.lang-select {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-rule-banner {
+      max-width: 1220px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .lang-rule-pill {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Main Grid */
+    .container {
+      max-width: 1220px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Mode Toggle */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    input, select.form-control {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--navy);
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select.form-control:focus {
+      outline: none;
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.18);
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pin-row input {
+      flex: 1;
+    }
+
+    .helper-text {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .script-override-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .script-override-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* CR80 Card Preview Container */
+    .preview-sticky {
+      position: sticky;
+      top: 84px;
+    }
+
+    .cr80-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Exact CR80 Aspect Ratio 85.6 x 54 mm (1011 x 638 px) */
+    .cr80-card {
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 1011 / 638;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      container-type: inline-size;
+      user-select: none;
+    }
+
+    /* Top Tricolor Bar */
+    .cr80-tricolor {
+      height: 2.2cqw;
+      min-height: 7px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .cr80-tricolor .tri-saffron { background: #FF9933; }
+    .cr80-tricolor .tri-white { background: #FFFFFF; }
+    .cr80-tricolor .tri-green { background: #138808; }
+
+    /* Dark Header */
+    .cr80-header {
+      background: #111827;
+      color: #FFFFFF;
+      padding: 2.1cqw 3.2cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+    }
+
+    .cr80-header-left {
+      display: flex;
+      align-items: center;
+      gap: 2.2cqw;
+      min-width: 0;
+    }
+
+    /* Yellow BAC Emblem */
+    .cr80-logo-box {
+      background: #facc15;
+      border-radius: 1cqw;
+      padding: 0.7cqw 1.4cqw 0.6cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 11.8cqw;
+    }
+
+    .cr80-logo-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cr80-logo-text {
+      color: #111827;
+      font-weight: 900;
+      font-size: 2.65cqw;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin-top: 0.25cqw;
+    }
+
+    .cr80-title-wrap {
+      min-width: 0;
+    }
+
+    .cr80-main-title {
+      color: #FFFFFF !important;
+      font-size: 3.45cqw;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .cr80-tagline {
+      color: #e2e8f0;
+      font-size: 1.8cqw;
+      font-weight: 500;
+      margin-top: 0.45cqw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cr80-header-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cr80-uid-label {
+      color: #cbd5e1;
+      font-size: 1.65cqw;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .cr80-uid-value {
+      color: #fbbf24;
+      font-size: 2.35cqw;
+      font-weight: 800;
+      font-family: "Courier New", Courier, monospace;
+      letter-spacing: 0.02em;
+      margin-top: 0.25cqw;
+    }
+
+    /* Name & Phone Strip */
+    .cr80-identity-row {
+      padding: 1.7cqw 3.4cqw 1.3cqw;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2cqw;
+    }
+
+    .cr80-field-label {
+      font-size: 1.6cqw;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .cr80-holder-name {
+      font-size: 2.75cqw;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 0.2cqw;
+      line-height: 1.15;
+    }
+
+    .cr80-phone-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cr80-phone-val {
+      font-size: 2.7cqw;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 0.2cqw;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Body: Address Stack + QR Right */
+    .cr80-body {
+      flex: 1;
+      padding: 1.5cqw 3.4cqw 1.2cqw;
+      display: grid;
+      grid-template-columns: 1.42fr 0.58fr;
+      gap: 1.8cqw;
+      align-items: center;
+    }
+
+    .cr80-address-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cr80-addr-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5cqw;
+      font-size: 2.3cqw;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.22;
+    }
+
+    .cr80-addr-lines span.lbl {
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .cr80-qr-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cr80-qr-box {
+      width: 23.5cqw;
+      height: 23.5cqw;
+      padding: 0.6cqw;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 1.2cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cr80-qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cr80-qr-caption {
+      font-size: 1.55cqw;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 0.55cqw;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* Footer */
+    .cr80-footer {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 1.1cqw 3.4cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+    }
+
+    .cr80-disclaimer {
+      font-size: 1.7cqw;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.15;
+    }
+
+    .cr80-serial-box {
+      text-align: right;
+      line-height: 1.18;
+      flex-shrink: 0;
+    }
+
+    .cr80-serial-id {
+      font-size: 2.0cqw;
+      font-weight: 900;
+      color: #0f172a;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .cr80-issued-date {
+      font-size: 1.65cqw;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Card Action Bar */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .spec-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card-viewer {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .modal-card-viewer .cr80-card {
+      max-width: 680px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+
+    .verify-result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .verify-result.valid {
+      display: block;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .verify-result.invalid {
+      display: block;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .registry-table-wrap {
+      margin-top: 16px;
+      overflow-x: auto;
+    }
+
+    table.reg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.reg-table th,
+    table.reg-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.reg-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border-left: 4px solid var(--green);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" style="padding: 0; overflow: hidden; background: transparent; border: 1.5px solid #facc15; border-radius: 8px; width: 46px; height: 46px; min-width: 46px;">
+          <img src="./icon-192.png" alt="BAC Logo" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+        </div>
+        <div class="brand-title">
+          <h1>BHARAT ADDRESS CARD</h1>
+          <p id="appSubTagline">Urban &amp; Rural: All India Address Reference</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-control-group">
+          <span class="lang-control-label">Card Language</span>
+          <select id="cardLangSelect" class="lang-select" title="Select Card Display Language">
+            <option value="en" selected>English</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="ur">اردو (Urdu)</option>
+          </select>
+        </div>
+
+        <div class="lang-control-group">
+          <span class="lang-control-label">QR Code Language</span>
+          <select id="qrLangSelect" class="lang-select" title="Select QR Code Language">
+            <option value="en" selected>English</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="ur">اردو (Urdu)</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-dark" style="align-self: flex-end;" onclick="openVerifyModal()">Verify Serial</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mandatory English Rule Notice -->
+  <div class="lang-rule-banner">
+    <div class="lang-rule-pill">
+      <span><strong>Mandatory English Rule:</strong> Either <em>Card Language</em> or <em>QR Code Language</em> must be English (you may choose your mother tongue for the other).</span>
+      <span id="activeLangStatus">Card: English • QR: English</span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Left Form Panel -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>Cardholder &amp; Address Details</span>
+        <span class="pill-badge" id="nextSerialBadge">Next Serial: BAC-01</span>
+      </div>
+
+      <!-- Rural / Urban Mode Toggle -->
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="btnRural" onclick="setAreaMode('R')">Rural (Gramin — R)</button>
+        <button type="button" class="mode-btn" id="btnUrban" onclick="setAreaMode('U')">Urban (Town/City — U)</button>
+      </div>
+
+      <form id="bacForm" onsubmit="submitCardOrder(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="holderName">Cardholder Name *</label>
+            <input type="text" id="holderName" value="" placeholder="Enter full name" required oninput="renderCard()" />
+          </div>
+
+          <div class="form-group">
+            <label for="phoneNo">Mobile / Phone Number (Optional)</label>
+            <input type="tel" id="phoneNo" value="" placeholder="Optional mobile / phone number" maxlength="15" oninput="renderCard()" />
+          </div>
+
+          <div class="form-group">
+            <label for="villageLocality" id="lblVillageLocality">Village *</label>
+            <input type="text" id="villageLocality" value="" placeholder="Enter village name" required oninput="renderCard()" />
+          </div>
+
+          <div class="form-group">
+            <label for="blockWard" id="lblBlockWard">Block *</label>
+            <input type="text" id="blockWard" value="" placeholder="Enter block name" required oninput="renderCard()" />
+          </div>
+
+          <div class="form-group">
+            <label for="district">District *</label>
+            <input type="text" id="district" value="" placeholder="Enter district" required oninput="renderCard()" />
+          </div>
+
+          <div class="form-group">
+            <label for="stateCode">State / UT *</label>
+            <select id="stateCode" class="form-control" onchange="renderCard()">
+              <option value="AP">Andhra Pradesh (AP)</option>
+              <option value="AR">Arunachal Pradesh (AR)</option>
+              <option value="AS">Assam (AS)</option>
+              <option value="BR" selected>Bihar (BR)</option>
+              <option value="CG">Chhattisgarh (CG)</option>
+              <option value="GA">Goa (GA)</option>
+              <option value="GJ">Gujarat (GJ)</option>
+              <option value="HR">Haryana (HR)</option>
+              <option value="HP">Himachal Pradesh (HP)</option>
+              <option value="JH">Jharkhand (JH)</option>
+              <option value="KA">Karnataka (KA)</option>
+              <option value="KL">Kerala (KL)</option>
+              <option value="MP">Madhya Pradesh (MP)</option>
+              <option value="MH">Maharashtra (MH)</option>
+              <option value="MN">Manipur (MN)</option>
+              <option value="ML">Meghalaya (ML)</option>
+              <option value="MZ">Mizoram (MZ)</option>
+              <option value="NL">Nagaland (NL)</option>
+              <option value="OD">Odisha (OD)</option>
+              <option value="PB">Punjab (PB)</option>
+              <option value="RJ">Rajasthan (RJ)</option>
+              <option value="SK">Sikkim (SK)</option>
+              <option value="TN">Tamil Nadu (TN)</option>
+              <option value="TS">Telangana (TS)</option>
+              <option value="TR">Tripura (TR)</option>
+              <option value="UP">Uttar Pradesh (UP)</option>
+              <option value="UK">Uttarakhand (UK)</option>
+              <option value="WB">West Bengal (WB)</option>
+              <option value="DL">Delhi (DL)</option>
+              <option value="JK">Jammu &amp; Kashmir (JK)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pinCode">6-Digit PIN Code *</label>
+            <div class="pin-row">
+              <input type="text" id="pinCode" value="" placeholder="6-digit PIN" maxlength="6" pattern="[0-9]{6}" required oninput="renderCard()" />
+              <button type="button" class="btn btn-outline" onclick="lookupPinCode()">Lookup</button>
+            </div>
+            <span class="helper-text" id="pinStatus">Auto-extracts first 2 &amp; last 2 digits for Unique ID.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="policeStation">Police Station (Ps.) *</label>
+            <input type="text" id="policeStation" value="" placeholder="Enter police station" required oninput="renderCard()" />
+          </div>
+
+          <div class="form-group full">
+            <label for="postOffice">Post Office (Po.) *</label>
+            <input type="text" id="postOffice" value="" placeholder="Enter post office" required oninput="renderCard()" />
+          </div>
+        </div>
+
+        <!-- Optional Manual Script Override for Non-English -->
+        <div class="script-override-box" id="overrideBox" style="display: none;">
+          <div class="script-override-header">
+            <span id="overrideBoxTitle">Mother Tongue Script (Auto / Manual Edit)</span>
+            <label style="font-weight: 600; gap: 6px; cursor: pointer;">
+              <input type="checkbox" id="manualOverrideToggle" onchange="toggleManualOverride()" style="width: auto;" />
+              Manual Edit
+            </label>
+          </div>
+          <div class="form-grid" id="manualFields" style="display: none;">
+            <div class="form-group">
+              <label>Local Name</label>
+              <input type="text" id="localNameOverride" oninput="renderCard()" />
+            </div>
+            <div class="form-group">
+              <label>Local Village/Locality</label>
+              <input type="text" id="localVillageOverride" oninput="renderCard()" />
+            </div>
+            <div class="form-group">
+              <label>Local Block/Ward</label>
+              <input type="text" id="localBlockOverride" oninput="renderCard()" />
+            </div>
+            <div class="form-group">
+              <label>Local District</label>
+              <input type="text" id="localDistrictOverride" oninput="renderCard()" />
+            </div>
+            <div class="form-group">
+              <label>Local Police Station</label>
+              <input type="text" id="localPsOverride" oninput="renderCard()" />
+            </div>
+            <div class="form-group">
+              <label>Local Post Office</label>
+              <input type="text" id="localPoOverride" oninput="renderCard()" />
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="submit" class="btn btn-success" style="flex: 1; justify-content: center; padding: 11px 16px;">
+            Register &amp; Issue Serial Card
+          </button>
+          <button type="button" class="btn btn-outline" onclick="clearFormData()">Clear Form</button>
+        </div>
+      </form>
+
+      <!-- Registry Table -->
+      <div class="registry-table-wrap">
+        <div class="panel-title" style="margin-top: 18px; font-size: 14px;">
+          <span>Issued Anti-Fake Serial Registry</span>
+          <span class="helper-text" id="regCountLabel">0 Registered</span>
+        </div>
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th>Serial</th>
+              <th>Unique ID</th>
+              <th>Cardholder</th>
+              <th>Issued</th>
+            </tr>
+          </thead>
+          <tbody id="registryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Right Card Live Preview -->
+    <section class="panel preview-sticky">
+      <div class="panel-title">
+        <span>Live CR80 Card Preview</span>
+        <span class="pill-badge">85.6 × 54 mm</span>
+      </div>
+
+      <div class="cr80-stage">
+        <div id="liveCardSlot" style="width: 100%; display: flex; justify-content: center;"></div>
+
+        <div class="card-actions">
+          <button type="button" class="btn btn-dark" onclick="openCardViewer()">View the Card</button>
+          <button type="button" class="btn btn-outline" onclick="openVerifyModal()">Check Serial Status</button>
+        </div>
+
+        <p class="spec-note">
+          CR80 Wallet Standard • 85.6 × 54 mm (1011 × 638 px Horizontal) • Scannable ISO QR Code
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen View the Card Modal -->
+  <div class="modal-backdrop" id="cardViewerModal" onclick="if(event.target===this) closeCardViewer()">
+    <div class="modal-card-viewer">
+      <div id="modalCardSlot" style="width: 100%; display: flex; justify-content: center;"></div>
+      <p style="color: #cbd5e1; font-size: 13px; text-align: center;">
+        CR80 Wallet Card Standard • 85.6 × 54 mm (1011 × 638 px Horizontal)
+      </p>
+      <button type="button" class="btn btn-dark" style="padding: 10px 22px; border-radius: 999px;" onclick="closeCardViewer()">
+        ✕ Close Card View
+      </button>
+    </div>
+  </div>
+
+  <!-- Zero-Leak Verify Serial Modal -->
+  <div class="modal-backdrop" id="verifyModal" onclick="if(event.target===this) closeVerifyModal()">
+    <div class="modal-box">
+      <h3>Check BAC Serial Issue Status</h3>
+      <p class="helper-text" style="margin-bottom: 12px;">
+        Enter a serial number (e.g., <strong>BAC-01</strong>) to check whether a card has been issued under that number. For privacy protection, no personal details are displayed.
+      </p>
+      <div class="pin-row">
+        <input type="text" id="verifySerialInput" placeholder="e.g., BAC-01" style="text-transform: uppercase;" />
+        <button type="button" class="btn btn-success" onclick="runSerialVerification()">Check Status</button>
+      </div>
+      <div id="verifyResultBox" class="verify-result"></div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button type="button" class="btn btn-outline" onclick="closeVerifyModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzA2THBjN1-7jmuebAejka6OSt8yME8RWZZ17Z56selMJjm1G0hed4Dx9nGZREqv_8Xzw/exec";
+    const REGISTRY_KEY = "bac_registry_v5";
+    let currentAreaMode = "R";
+    let activeSerial = "BAC-01";
+    let activeIssuedDate = formatTodayDate();
+
+    const LANG_NAMES = {
+      en: "English",
+      bn: "বাংলা (Bengali)",
+      hi: "हिन्दी (Hindi)",
+      mr: "मराठी (Marathi)",
+      gu: "ગુજરાતી (Gujarati)",
+      pa: "ਪੰਜਾਬੀ (Punjabi)",
+      or: "ଓଡ଼ିଆ (Odia)",
+      as: "অসমীয়া (Assamese)",
+      ta: "தமிழ் (Tamil)",
+      te: "తెలుగు (Telugu)",
+      kn: "ಕನ್ನಡ (Kannada)",
+      ml: "മലയാളം (Malayalam)",
+      ur: "اردو (Urdu)"
+    };
+
+    const STATE_NAMES = {
+      AP: "Andhra Pradesh", AR: "Arunachal Pradesh", AS: "Assam", BR: "Bihar",
+      CG: "Chhattisgarh", GA: "Goa", GJ: "Gujarat", HR: "Haryana",
+      HP: "Himachal Pradesh", JH: "Jharkhand", KA: "Karnataka", KL: "Kerala",
+      MP: "Madhya Pradesh", MH: "Maharashtra", MN: "Manipur", ML: "Meghalaya",
+      MZ: "Mizoram", NL: "Nagaland", OD: "Odisha", PB: "Punjab",
+      RJ: "Rajasthan", SK: "Sikkim", TN: "Tamil Nadu", TS: "Telangana",
+      TR: "Tripura", UP: "Uttar Pradesh", UK: "Uttarakhand", WB: "West Bengal",
+      DL: "Delhi", JK: "Jammu & Kashmir"
+    };
+
+    const I18N = {
+      en: {
+        tagline: "Urban & Rural: All India Address Reference",
+        uid: "UNIQUE ID",
+        name: "CARDHOLDER NAME",
+        phone: "PHONE",
+        village: "Village",
+        locality: "Locality",
+        block: "Block",
+        ward: "Ward",
+        district: "District",
+        pin: "Pin",
+        ps: "Ps.",
+        po: "Po.",
+        scan: "Scan QR for Digital Address",
+        disclaimer: "Self-Declared Reference Only — Not Issued by Govt.",
+        issued: "Issued"
+      },
+      bn: {
+        tagline: "শহর ও গ্রাম: সর্বভারতীয় ঠিকানা রেফারেন্স",
+        uid: "ইউনিক আইডি",
+        name: "কার্ডধারীর নাম",
+        phone: "ফোন",
+        village: "গ্রাম",
+        locality: "এলাকা",
+        block: "ব্লক",
+        ward: "ওয়ার্ড",
+        district: "জেলা",
+        pin: "পিন",
+        ps: "থানা",
+        po: "ডাকঘর",
+        scan: "ডিজিটাল ঠিকানার জন্য QR স্ক্যান করুন",
+        disclaimer: "স্ব-ঘোষিত রেফারেন্স মাত্র — সরকার কর্তৃক ইস্যু করা নয়।",
+        issued: "ইস্যু"
+      },
+      hi: {
+        tagline: "शहरी एवं ग्रामीण: अखिल भारतीय पता संदर्भ",
+        uid: "यूनिक आईडी",
+        name: "कार्डधारक का नाम",
+        phone: "फ़ोन",
+        village: "गाँव",
+        locality: "मोहल्ला",
+        block: "प्रखंड",
+        ward: "वार्ड",
+        district: "ज़िला",
+        pin: "पिन",
+        ps: "थाना",
+        po: "डाकघर",
+        scan: "डिजिटल पते के लिए QR स्कैन करें",
+        disclaimer: "केवल स्व-घोषित संदर्भ — सरकार द्वारा जारी नहीं।",
+        issued: "जारी"
+      },
+      mr: {
+        tagline: "शहरी आणि ग्रामीण: अखिल भारतीय पत्ता संदर्भ",
+        uid: "युनिक आयडी",
+        name: "कार्डधारकाचे नाव",
+        phone: "फोन",
+        village: "गाव",
+        locality: "परिसर",
+        block: "तालुका",
+        ward: "प्रभाग",
+        district: "जिल्हा",
+        pin: "पिन",
+        ps: "पोलीस ठाणे",
+        po: "पोस्ट ऑफिस",
+        scan: "डिजिटल पत्त्यासाठी QR स्कॅन करा",
+        disclaimer: "केवळ स्वयं-घोषित संदर्भ — शासनाद्वारे जारी केलेले नाही.",
+        issued: "जारी"
+      },
+      gu: {
+        tagline: "શહેરી અને ગ્રામીણ: અખિલ ભારતીય સરનામા સંદર્ભ",
+        uid: "યુનિક આઈડી",
+        name: "કાર્ડધારકનું નામ",
+        phone: "ફોન",
+        village: "ગામ",
+        locality: "વિસ્તાર",
+        block: "તાલુકો",
+        ward: "વોર્ડ",
+        district: "જિલ્લો",
+        pin: "પિન",
+        ps: "પોલીસ સ્ટેશન",
+        po: "પોસ્ટ ઓફિસ",
+        scan: "ડિજિટલ સરનામા માટે QR સ્કેન કરો",
+        disclaimer: "ફક્ત સ્વ-ઘોષિત સંદર્ભ — સરકાર દ્વારા જારી કરાયેલ નથી.",
+        issued: "જારી"
+      },
+      pa: {
+        tagline: "ਸ਼ਹਿਰੀ ਅਤੇ ਪੇਂਡੂ: ਸਰਬ ਭਾਰਤੀ ਪਤਾ ਹਵਾਲਾ",
+        uid: "ਯੂਨੀਕ ਆਈਡੀ",
+        name: "ਕਾਰਡਧਾਰਕ ਦਾ ਨਾਮ",
+        phone: "ਫ਼ੋਨ",
+        village: "ਪਿੰਡ",
+        locality: "ਇਲਾਕਾ",
+        block: "ਬਲਾਕ",
+        ward: "ਵਾਰਡ",
+        district: "ਜ਼ਿਲ੍ਹਾ",
+        pin: "ਪਿੰਨ",
+        ps: "ਥਾਣਾ",
+        po: "ਡਾਕਘਰ",
+        scan: "ਡਿਜੀਟਲ ਪਤੇ ਲਈ QR ਸਕੈਨ ਕਰੋ",
+        disclaimer: "ਸਿਰਫ਼ ਸਵੈ-ਘੋਸ਼ਿਤ ਹਵਾਲਾ — ਸਰਕਾਰ ਵੱਲੋਂ ਜਾਰੀ ਨਹੀਂ।",
+        issued: "ਜਾਰੀ"
+      },
+      or: {
+        tagline: "ସହରାଞ୍ଚଳ ଓ ଗ୍ରାମାଞ୍ଚଳ: ସର୍ବଭାରତୀୟ ଠିକଣା ସନ୍ଦର୍ଭ",
+        uid: "ୟୁନିକ୍ ଆଇଡି",
+        name: "କାର୍ଡଧାରୀଙ୍କ ନାମ",
+        phone: "ଫୋନ୍",
+        village: "ଗ୍ରାମ",
+        locality: "ଅଞ୍ଚଳ",
+        block: "ବ୍ଲକ୍",
+        ward: "ୱାର୍ଡ",
+        district: "ଜିଲ୍ଲା",
+        pin: "ପିନ୍",
+        ps: "ଥାନା",
+        po: "ଡାକଘର",
+        scan: "ଡିଜିଟାଲ୍ ଠିକଣା ପାଇଁ QR ସ୍କାନ୍ କରନ୍ତୁ",
+        disclaimer: "କେବଳ ସ୍ୱ-ଘୋଷିତ ସନ୍ଦର୍ଭ — ସରକାରଙ୍କ ଦ୍ୱାରା ଜାରି ନୁହେଁ।",
+        issued: "ଜାରି"
+      },
+      as: {
+        tagline: "চহৰীয়া আৰু গ্ৰাম্য: সৰ্বভাৰতীয় ঠিকনা প্ৰসংগ",
+        uid: "ইউনিক আইডি",
+        name: "কাৰ্ডধাৰীৰ নাম",
+        phone: "ফোন",
+        village: "গাঁও",
+        locality: "অঞ্চল",
+        block: "ব্লক",
+        ward: "ৱাৰ্ড",
+        district: "জিলা",
+        pin: "পিন",
+        ps: "থানা",
+        po: "ডাকঘৰ",
+        scan: "ডিজিটেল ঠিকনাৰ বাবে QR স্কেন কৰক",
+        disclaimer: "কেৱল স্ব-ঘোষিত প্ৰসংগ — চৰকাৰৰ দ্বাৰা জাৰি কৰা নহয়।",
+        issued: "জাৰি"
+      },
+      ta: {
+        tagline: "நகர்ப்புறம் & கிராமப்புறம்: அகில இந்திய முகவரி குறிப்பு",
+        uid: "தனித்துவ ஐடி",
+        name: "அட்டைதாரர் பெயர்",
+        phone: "தொலைபேசி",
+        village: "கிராமம்",
+        locality: "பகுதி",
+        block: "வட்டாரம்",
+        ward: "வார்டு",
+        district: "மாவட்டம்",
+        pin: "பின்",
+        ps: "காவல் நிலையம்",
+        po: "அஞ்சல் நிலையம்",
+        scan: "டிஜிட்டல் முகவரிக்கு QR ஸ்கேன் செய்யவும்",
+        disclaimer: "சுய-அறிவிப்பு குறிப்பு மட்டுமே — அரசால் வழங்கப்படவில்லை.",
+        issued: "வழங்கப்பட்டது"
+      },
+      te: {
+        tagline: "పట్టణ & గ్రామీణ: అఖిల భారత చిరునామా సూచన",
+        uid: "ప్రత్యేక ఐడి",
+        name: "కార్డుదారు పేరు",
+        phone: "ఫోన్",
+        village: "గ్రామం",
+        locality: "ప్రాంతం",
+        block: "మండలం",
+        ward: "వార్డు",
+        district: "జిల్లా",
+        pin: "పిన్",
+        ps: "పోలీస్ స్టేషన్",
+        po: "పోస్ట్ ఆఫీస్",
+        scan: "డిజిటల్ చిరునామా కోసం QR స్కాన్ చేయండి",
+        disclaimer: "స్వీయ-ప్రకటిత సూచన మాత్రమే — ప్రభుత్వం జారీ చేయలేదు.",
+        issued: "జారీ"
+      },
+      kn: {
+        tagline: "ನಗರ ಮತ್ತು ಗ್ರಾಮೀಣ: ಅಖಿಲ ಭಾರತ ವಿಳಾಸ ಉಲ್ಲೇಖ",
+        uid: "ವಿಶಿಷ್ಟ ಐಡಿ",
+        name: "ಕಾರ್ಡುದಾರರ ಹೆಸರು",
+        phone: "ಫೋನ್",
+        village: "ಗ್ರಾಮ",
+        locality: "ಪ್ರದೇಶ",
+        block: "ತಾಲ್ಲೂಕು",
+        ward: "ವಾರ್ಡ್",
+        district: "ಜಿಲ್ಲೆ",
+        pin: "ಪಿನ್",
+        ps: "ಪೊಲೀಸ್ ಠಾಣೆ",
+        po: "ಅಂಚೆ ಕಚೇರಿ",
+        scan: "ಡಿಜಿಟಲ್ ವಿಳಾಸಕ್ಕಾಗಿ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+        disclaimer: "ಸ್ವಯಂ-ಘೋಷಿತ ಉಲ್ಲೇಖ ಮಾತ್ರ — ಸರ್ಕಾರದಿಂದ ನೀಡಲಾಗಿಲ್ಲ.",
+        issued: "ನೀಡಿದ ದಿನಾಂಕ"
+      },
+      ml: {
+        tagline: "നഗരവും ഗ്രാമവും: അഖിലേന്ത്യാ വിലാസ റഫറൻസ്",
+        uid: "യുണീക്ക് ഐഡി",
+        name: "കാർഡ് ഉടമയുടെ പേര്",
+        phone: "ഫോൺ",
+        village: "ഗ്രാമം",
+        locality: "പ്രദേശം",
+        block: "ബ്ലോക്ക്",
+        ward: "വാർഡ്",
+        district: "ജില്ല",
+        pin: "പിൻ",
+        ps: "പോലീസ് സ്റ്റേഷൻ",
+        po: "പോസ്റ്റ് ഓഫീസ്",
+        scan: "ഡിജിറ്റൽ വിലാസത്തിനായി QR സ്കാൻ ചെയ്യുക",
+        disclaimer: "സ്വയം പ്രഖ്യാപിത റഫറൻസ് മാത്രം — സർക്കാർ നൽകിയതല്ല.",
+        issued: "നൽകിയത്"
+      },
+      ur: {
+        tagline: "شہری اور دیہی: کل ہند پتہ حوالہ",
+        uid: "یونیک آئی ڈی",
+        name: "کارڈ ہولڈر کا نام",
+        phone: "فون",
+        village: "گاؤں",
+        locality: "علاقہ",
+        block: "بلاک",
+        ward: "وارڈ",
+        district: "ضلع",
+        pin: "پن",
+        ps: "تھانہ",
+        po: "ڈاکخانہ",
+        scan: "ڈیجیٹل پتے کے لیے QR اسکین کریں",
+        disclaimer: "صرف خود اعلانیہ حوالہ — حکومت کی طرف سے جاری کردہ نہیں۔",
+        issued: "اجراء"
+      }
+    };
+
+    const SCRIPT_CONFIG = {
+      bn: {
+        vowels: { a: "অ", aa: "আ", i: "ই", ee: "ঈ", u: "উ", oo: "ঊ", e: "এ", ai: "ঐ", o: "ও", au: "ঔ", ou: "ঔ" },
+        matras: { a: "", aa: "া", i: "ি", ee: "ী", u: "ু", oo: "ূ", e: "ে", ai: "ৈ", o: "ো", au: "ৌ", ou: "ৌ" },
+        cons: {
+          kh: "খ", gh: "ঘ", chh: "ছ", ch: "চ", jh: "ঝ", th: "থ", dh: "ধ",
+          ph: "ফ", bh: "ভ", sh: "শ", ng: "ং",
+          k: "ক", g: "গ", c: "ক", j: "জ", t: "ত", d: "দ", n: "ন",
+          p: "প", f: "ফ", b: "ব", m: "ম", y: "য়", r: "র", l: "ল",
+          v: "ভ", w: "ও", s: "স", h: "হ", z: "জ", q: "ক", x: "ক্স"
+        },
+        virama: "্"
+      },
+      hi: {
+        vowels: { a: "अ", aa: "आ", i: "इ", ee: "ई", u: "उ", oo: "ऊ", e: "ए", ai: "ऐ", o: "ओ", au: "औ", ou: "औ" },
+        matras: { a: "", aa: "ा", i: "ि", ee: "ी", u: "ु", oo: "ू", e: "े", ai: "ै", o: "ो", au: "ौ", ou: "ौ" },
+        cons: {
+          kh: "ख", gh: "घ", chh: "छ", ch: "च", jh: "झ", th: "थ", dh: "ध",
+          ph: "फ", bh: "भ", sh: "श", ng: "ं",
+          k: "क", g: "ग", c: "क", j: "ज", t: "त", d: "द", n: "न",
+          p: "प", f: "फ़", b: "ब", m: "म", y: "य", r: "र", l: "ल",
+          v: "व", w: "व", s: "स", h: "ह", z: "ज़", q: "क़", x: "क्स"
+        },
+        virama: "्"
+      },
+      mr: {
+        vowels: { a: "अ", aa: "आ", i: "इ", ee: "ई", u: "उ", oo: "ऊ", e: "ए", ai: "ऐ", o: "ओ", au: "औ", ou: "औ" },
+        matras: { a: "", aa: "ा", i: "ि", ee: "ी", u: "ु", oo: "ू", e: "े", ai: "ै", o: "ो", au: "ौ", ou: "ौ" },
+        cons: {
+          kh: "ख", gh: "घ", chh: "छ", ch: "च", jh: "झ", th: "थ", dh: "ध",
+          ph: "फ", bh: "भ", sh: "श", ng: "ं",
+          k: "क", g: "ग", c: "क", j: "ज", t: "त", d: "द", n: "न",
+          p: "प", f: "फ", b: "ब", m: "म", y: "य", r: "र", l: "ल",
+          v: "व", w: "व", s: "स", h: "ह", z: "झ", q: "क", x: "क्स"
+        },
+        virama: "्"
+      },
+      gu: {
+        vowels: { a: "અ", aa: "આ", i: "ઇ", ee: "ઈ", u: "ઉ", oo: "ઊ", e: "એ", ai: "ઐ", o: "ઓ", au: "ઔ", ou: "ઔ" },
+        matras: { a: "", aa: "ા", i: "િ", ee: "ી", u: "ુ", oo: "ૂ", e: "ે", ai: "ૈ", o: "ો", au: "ૌ", ou: "ૌ" },
+        cons: {
+          kh: "ખ", gh: "ઘ", chh: "છ", ch: "ચ", jh: "ઝ", th: "થ", dh: "ધ",
+          ph: "ફ", bh: "ભ", sh: "શ", ng: "ં",
+          k: "ક", g: "ગ", c: "ક", j: "જ", t: "ત", d: "દ", n: "ન",
+          p: "પ", f: "ફ", b: "બ", m: "મ", y: "ય", r: "ર", l: "લ",
+          v: "વ", w: "વ", s: "સ", h: "હ", z: "ઝ", q: "ક", x: "ક્સ"
+        },
+        virama: "્"
+      },
+      pa: {
+        vowels: { a: "ਅ", aa: "ਆ", i: "ਇ", ee: "ਈ", u: "ਉ", oo: "ਊ", e: "ਏ", ai: "ਐ", o: "ਓ", au: "ਔ", ou: "ਔ" },
+        matras: { a: "", aa: "ਾ", i: "ਿ", ee: "ੀ", u: "ੁ", oo: "ੂ", e: "ੇ", ai: "ੈ", o: "ੋ", au: "ੌ", ou: "ੌ" },
+        cons: {
+          kh: "ਖ", gh: "ਘ", chh: "ਛ", ch: "ਚ", jh: "ਝ", th: "ਥ", dh: "ਧ",
+          ph: "ਫ", bh: "ਭ", sh: "ਸ਼", ng: "ਂ",
+          k: "ਕ", g: "ਗ", c: "ਕ", j: "ਜ", t: "ਤ", d: "ਦ", n: "ਨ",
+          p: "ਪ", f: "ਫ਼", b: "ਬ", m: "ਮ", y: "ਯ", r: "ਰ", l: "ਲ",
+          v: "ਵ", w: "ਵ", s: "ਸ", h: "ਹ", z: "ਜ਼", q: "ਕ", x: "ਕਸ"
+        },
+        virama: "੍"
+      },
+      or: {
+        vowels: { a: "ଅ", aa: "ଆ", i: "ଇ", ee: "ଈ", u: "ଉ", oo: "ଊ", e: "ଏ", ai: "ଐ", o: "ଓ", au: "ଔ", ou: "ଔ" },
+        matras: { a: "", aa: "ା", i: "ି", ee: "ୀ", u: "ୁ", oo: "ୂ", e: "େ", ai: "ୈ", o: "ୋ", au: "ୌ", ou: "ୌ" },
+        cons: {
+          kh: "ଖ", gh: "ଘ", chh: "ଛ", ch: "ଚ", jh: "ଝ", th: "ଥ", dh: "ଧ",
+          ph: "ଫ", bh: "ଭ", sh: "ଶ", ng: "ଂ",
+          k: "କ", g: "ଗ", c: "କ", j: "ଜ", t: "ତ", d: "ଦ", n: "ନ",
+          p: "ପ", f: "ଫ", b: "ବ", m: "ମ", y: "ଯ", r: "ର", l: "ଲ",
+          v: "ଭ", w: "ୱ", s: "ସ", h: "ହ", z: "ଜ", q: "କ", x: "କ୍ସ"
+        },
+        virama: "୍"
+      },
+      as: {
+        vowels: { a: "অ", aa: "আ", i: "ই", ee: "ঈ", u: "উ", oo: "ঊ", e: "এ", ai: "ঐ", o: "ও", au: "ঔ", ou: "ঔ" },
+        matras: { a: "", aa: "া", i: "ি", ee: "ী", u: "ু", oo: "ূ", e: "ে", ai: "ৈ", o: "ো", au: "ৌ", ou: "ৌ" },
+        cons: {
+          kh: "খ", gh: "ঘ", chh: "ছ", ch: "চ", jh: "ঝ", th: "থ", dh: "ধ",
+          ph: "ফ", bh: "ভ", sh: "শ", ng: "ং",
+          k: "ক", g: "গ", c: "ক", j: "জ", t: "ত", d: "দ", n: "ন",
+          p: "প", f: "ফ", b: "ব", m: "ম", y: "য়", r: "ৰ", l: "ল",
+          v: "ভ", w: "ৱ", s: "স", h: "হ", z: "জ", q: "ক", x: "ক্স"
+        },
+        virama: "্"
+      },
+      ta: {
+        vowels: { a: "அ", aa: "ஆ", i: "இ", ee: "ஈ", u: "உ", oo: "ஊ", e: "ஏ", ai: "ஐ", o: "ஓ", au: "ஔ", ou: "ஔ" },
+        matras: { a: "", aa: "ா", i: "ி", ee: "ீ", u: "ு", oo: "ூ", e: "ே", ai: "ை", o: "ோ", au: "ௌ", ou: "ௌ" },
+        cons: {
+          kh: "க", gh: "க", chh: "ச", ch: "ச", jh: "ஜ", th: "த", dh: "த",
+          ph: "ப", bh: "ப", sh: "ஷ", ng: "ங்",
+          k: "க", g: "க", c: "ச", j: "ஜ", t: "த", d: "த", n: "ந",
+          p: "ப", f: "ப", b: "ப", m: "ம", y: "ய", r: "ர", l: "ல",
+          v: "வ", w: "வ", s: "ச", h: "ஹ", z: "ஜ", q: "க", x: "க்ஸ்"
+        },
+        virama: "்"
+      },
+      te: {
+        vowels: { a: "అ", aa: "ఆ", i: "ఇ", ee: "ఈ", u: "ఉ", oo: "ఊ", e: "ఏ", ai: "ఐ", o: "ఓ", au: "ఔ", ou: "ఔ" },
+        matras: { a: "", aa: "ా", i: "ి", ee: "ీ", u: "ు", oo: "ూ", e: "ే", ai: "ై", o: "ో", au: "ౌ", ou: "ౌ" },
+        cons: {
+          kh: "ఖ", gh: "ఘ", chh: "ఛ", ch: "చ", jh: "ఝ", th: "థ", dh: "ధ",
+          ph: "ఫ", bh: "భ", sh: "శ", ng: "ం",
+          k: "క", g: "గ", c: "క", j: "జ", t: "త", d: "ద", n: "న",
+          p: "ప", f: "ఫ", b: "బ", m: "మ", y: "య", r: "ర", l: "ల",
+          v: "వ", w: "వ", s: "స", h: "హ", z: "జ", q: "క", x: "క్స్"
+        },
+        virama: "్"
+      },
+      kn: {
+        vowels: { a: "ಅ", aa: "ಆ", i: "ಇ", ee: "ಈ", u: "ಉ", oo: "ಊ", e: "ಏ", ai: "ಐ", o: "ಓ", au: "ಔ", ou: "ಔ" },
+        matras: { a: "", aa: "ಾ", i: "ಿ", ee: "ೀ", u: "ು", oo: "ೂ", e: "ೇ", ai: "ೈ", o: "ೋ", au: "ೌ", ou: "ೌ" },
+        cons: {
+          kh: "ಖ", gh: "ಘ", chh: "ಛ", ch: "ಚ", jh: "ಝ", th: "ಥ", dh: "ಧ",
+          ph: "ಫ", bh: "ಭ", sh: "ಶ", ng: "ಂ",
+          k: "ಕ", g: "ಗ", c: "ಕ", j: "ಜ", t: "ತ", d: "ದ", n: "ನ",
+          p: "ಪ", f: "ಫ", b: "ಬ", m: "ಮ", y: "ಯ", r: "ರ", l: "ಲ",
+          v: "ವ", w: "ವ", s: "ಸ", h: "ಹ", z: "ಜ", q: "ಕ", x: "ಕ್ಸ್"
+        },
+        virama: "್"
+      },
+      ml: {
+        vowels: { a: "അ", aa: "ആ", i: "ഇ", ee: "ഈ", u: "ഉ", oo: "ഊ", e: "ഏ", ai: "ഐ", o: "ഓ", au: "ഔ", ou: "ഔ" },
+        matras: { a: "", aa: "ാ", i: "ി", ee: "ീ", u: "ു", oo: "ൂ", e: "േ", ai: "ൈ", o: "ോ", au: "ൗ", ou: "ൗ" },
+        cons: {
+          kh: "ഖ", gh: "ഘ", chh: "ഛ", ch: "ച", jh: "ഝ", th: "ഥ", dh: "ധ",
+          ph: "ഫ", bh: "ഭ", sh: "ശ", ng: "ം",
+          k: "ക", g: "ഗ", c: "ക", j: "ജ", t: "ത", d: "ദ", n: "ന",
+          p: "പ", f: "ഫ", b: "ബ", m: "മ", y: "യ", r: "ര", l: "ല",
+          v: "വ", w: "വ", s: "സ", h: "ഹ", z: "ജ", q: "ക", x: "ക്സ്"
+        },
+        virama: "്"
+      }
+    };
+
+    const SPECIAL_WORDS = {
+      bn: {
+        joyrambati: "জয়রামবাটী",
+        kolkata: "কলকাতা",
+        howrah: "হাওড়া",
+        hooghly: "হুগলি",
+        bankura: "বাঁকুড়া",
+        birbhum: "বীরভূম",
+        bardhaman: "বর্ধমান",
+        purulia: "পুরুলিয়া",
+        medinipur: "মেদিনীপুর",
+        murshidabad: "মুর্শিদাবাদ",
+        nadia: "নদিয়া",
+        malda: "মালদা",
+        darjeeling: "দার্জিলিং",
+        jalpaiguri: "জলপাইগুড়ি",
+        siliguri: "শিলিগুড়ি",
+        bishnupur: "বিষ্ণুপুর",
+        arambagh: "আরামবাগ",
+        kamarpukur: "কামারপুকুর",
+        "west bengal": "পশ্চিমবঙ্গ",
+        bihar: "বিহার"
+      },
+      hi: {
+        joyrambati: "जयरमबाटी",
+        kolkata: "कोलकाता",
+        patna: "पटना",
+        gaya: "गया",
+        delhi: "दिल्ली",
+        bihar: "बिहार",
+        "west bengal": "पश्चिम बंगाल"
+      }
+    };
+
+    function transliterateWord(word, lang) {
+      if (!word || lang === "en" || word === "—") return word;
+      const lower = word.toLowerCase();
+      if (SPECIAL_WORDS[lang] && SPECIAL_WORDS[lang][lower]) {
+        return SPECIAL_WORDS[lang][lower];
+      }
+
+      if (lang === "ur") {
+        const urMap = {
+          a:"ا", b:"ب", c:"چ", d:"د", e:"ے", f:"ف", g:"گ", h:"ہ", i:"ی", j:"ج",
+          k:"ک", l:"ل", m:"م", n:"ن", o:"و", p:"پ", q:"ق", r:"ر", s:"س", t:"ت",
+          u:"و", v:"و", w:"و", x:"کس", y:"ی", z:"ز"
+        };
+        return word.split("").map(ch => urMap[ch.toLowerCase()] || ch).join("");
+      }
+
+      const cfg = SCRIPT_CONFIG[lang];
+      if (!cfg) return word;
+
+      const consKeys = Object.keys(cfg.cons).sort((a, b) => b.length - a.length);
+      const vowelKeys = Object.keys(cfg.vowels).sort((a, b) => b.length - a.length);
+
+      let i = 0;
+      let out = "";
+      let prevWasCons = false;
+
+      while (i < lower.length) {
+        const rest = lower.slice(i);
+
+        let matchedVowel = null;
+        for (const vk of vowelKeys) {
+          if (rest.startsWith(vk)) {
+            matchedVowel = vk;
+            break;
+          }
+        }
+
+        if (matchedVowel) {
+          if (prevWasCons) {
+            if (matchedVowel === "i" && i + 1 === lower.length && (lang === "bn" || lang === "hi" || lang === "mr")) {
+              out += cfg.matras.ee;
+            } else {
+              out += cfg.matras[matchedVowel];
+            }
+            prevWasCons = false;
+          } else {
+            out += cfg.vowels[matchedVowel];
+          }
+          i += matchedVowel.length;
+          continue;
+        }
+
+        let matchedCons = null;
+        for (const ck of consKeys) {
+          if (rest.startsWith(ck)) {
+            matchedCons = ck;
+            break;
+          }
+        }
+
+        if (matchedCons) {
+          if (prevWasCons && matchedCons !== "ng") {
+            const nextChar = lower[i + matchedCons.length];
+            if (nextChar && !/[aeiou]/.test(nextChar) && i + matchedCons.length < lower.length) {
+              out += cfg.virama;
+            }
+          }
+          out += cfg.cons[matchedCons];
+          prevWasCons = matchedCons !== "ng";
+          i += matchedCons.length;
+          continue;
+        }
+
+        out += word[i];
+        prevWasCons = false;
+        i += 1;
+      }
+
+      return out;
+    }
+
+    function transliterateText(text, lang) {
+      if (!text || lang === "en" || text === "—") return text;
+      const wholeLower = text.trim().toLowerCase();
+      if (SPECIAL_WORDS[lang] && SPECIAL_WORDS[lang][wholeLower]) {
+        return SPECIAL_WORDS[lang][wholeLower];
+      }
+      return text.split(/(\s+|-|,|\(|\))/).map(part => {
+        if (/^[a-zA-Z]+$/.test(part)) {
+          return transliterateWord(part, lang);
+        }
+        return part;
+      }).join("");
+    }
+
+    const QR_ENCODER = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGeneratorPoly(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsComputeECC(data, eccLen) {
+        const gen = rsGeneratorPoly(eccLen);
+        const res = new Array(eccLen).fill(0);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ res[0];
+          res.shift();
+          res.push(0);
+          for (let j = 0; j < eccLen; j++) {
+            res[j] ^= gfMul(gen[j + 1], factor);
+          }
+        }
+        return res;
+      }
+
+      const VERSION_TABLE = [
+        null,
+        { cap: 17,  blocks: [[19, 7]] },
+        { cap: 32,  blocks: [[34, 10]] },
+        { cap: 53,  blocks: [[55, 15]] },
+        { cap: 78,  blocks: [[80, 20]] },
+        { cap: 106, blocks: [[108, 26]] },
+        { cap: 134, blocks: [[68, 18], [68, 18]] },
+        { cap: 154, blocks: [[78, 20], [78, 20]] },
+        { cap: 192, blocks: [[97, 24], [97, 24]] },
+        { cap: 230, blocks: [[116, 30], [116, 30]] },
+        { cap: 271, blocks: [[68, 18], [68, 18], [69, 18], [69, 18]] },
+        { cap: 321, blocks: [[81, 20], [81, 20], [81, 20], [81, 20]] },
+        { cap: 367, blocks: [[92, 24], [92, 24], [93, 24], [93, 24]] },
+        { cap: 425, blocks: [[107, 26], [107, 26], [107, 26], [107, 26]] },
+        { cap: 458, blocks: [[115, 30], [115, 30], [115, 30], [116, 30]] },
+        { cap: 520, blocks: [[87, 22], [87, 22], [87, 22], [87, 22], [88, 22], [88, 22]] },
+        { cap: 586, blocks: [[98, 24], [98, 24], [98, 24], [98, 24], [98, 24], [99, 24]] }
+      ];
+
+      const ALIGNMENT_LOCS = [
+        null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+        [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66],
+        [6, 26, 48, 70], [6, 26, 50, 74]
+      ];
+
+      const FORMAT_BITS_L = [
+        0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976
+      ];
+
+      const VERSION_INFO_BITS = {
+        7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3,
+        11: 0x0bbf6, 12: 0x0c762, 13: 0x0d847, 14: 0x0e60d,
+        15: 0x0f928, 16: 0x10b78
+      };
+
+      function encodeBytes(utf8Bytes) {
+        let ver = 1;
+        while (ver < VERSION_TABLE.length && VERSION_TABLE[ver].cap < utf8Bytes.length) {
+          ver++;
+        }
+        if (ver >= VERSION_TABLE.length) {
+          utf8Bytes = utf8Bytes.slice(0, VERSION_TABLE[VERSION_TABLE.length - 1].cap);
+          ver = VERSION_TABLE.length - 1;
+        }
+
+        const spec = VERSION_TABLE[ver];
+        const totalDataCodewords = spec.blocks.reduce((sum, b) => sum + b[0], 0);
+        const bits = [];
+
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        }
+
+        pushBits(0b0100, 4);
+        pushBits(utf8Bytes.length, ver <= 9 ? 8 : 16);
+        for (const b of utf8Bytes) pushBits(b, 8);
+
+        const maxBits = totalDataCodewords * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          codewords.push(byte);
+        }
+
+        const padBytes = [0xec, 0x11];
+        let pIdx = 0;
+        while (codewords.length < totalDataCodewords) {
+          codewords.push(padBytes[pIdx % 2]);
+          pIdx++;
+        }
+
+        const dataBlocks = [];
+        const eccBlocks = [];
+        let offset = 0;
+        for (const [dLen, eLen] of spec.blocks) {
+          const slice = codewords.slice(offset, offset + dLen);
+          offset += dLen;
+          dataBlocks.push(slice);
+          eccBlocks.push(rsComputeECC(slice, eLen));
+        }
+
+        const interleaved = [];
+        const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const blk of dataBlocks) if (i < blk.length) interleaved.push(blk[i]);
+        }
+        const eccLen = eccBlocks[0].length;
+        for (let i = 0; i < eccLen; i++) {
+          for (const blk of eccBlocks) if (i < blk.length) interleaved.push(blk[i]);
+        }
+
+        const size = ver * 4 + 17;
+        const modules = Array.from({ length: size }, () => Array(size).fill(false));
+        const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function setFunc(r, c, val) {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            modules[r][c] = val;
+            isFunction[r][c] = true;
+          }
+        }
+
+        function drawFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const inBounds = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const dark = inBounds && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+              setFunc(r0 + r, c0 + c, dark);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        const aligns = ALIGNMENT_LOCS[ver];
+        for (const r of aligns) {
+          for (const c of aligns) {
+            if (isFunction[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setFunc(r + dr, c + dc, dark);
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        for (let i = 0; i <= 8; i++) {
+          if (i !== 6) {
+            setFunc(8, i, false);
+            setFunc(i, 8, false);
+          }
+        }
+        for (let i = 0; i < 8; i++) setFunc(8, size - 1 - i, false);
+        for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, false);
+        setFunc(size - 8, 8, true);
+
+        if (ver >= 7 && VERSION_INFO_BITS[ver]) {
+          const vBits = VERSION_INFO_BITS[ver];
+          for (let i = 0; i < 18; i++) {
+            const bit = ((vBits >>> i) & 1) === 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(r, c, bit);
+            setFunc(c, r, bit);
+          }
+        }
+
+        const bitStream = [];
+        for (const cw of interleaved) {
+          for (let b = 7; b >= 0; b--) bitStream.push(((cw >>> b) & 1) === 1);
+        }
+
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const r = upward ? size - 1 - vert : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!isFunction[r][c]) {
+                modules[r][c] = bitIdx < bitStream.length ? bitStream[bitIdx++] : false;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const maskIdx = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isFunction[r][c] && ((r + c) % 2 === 0)) {
+              modules[r][c] = !modules[r][c];
+            }
+          }
+        }
+
+        const fmt = FORMAT_BITS_L[maskIdx];
+        for (let i = 0; i <= 5; i++) setFunc(8, i, ((fmt >>> i) & 1) === 1);
+        setFunc(8, 7, ((fmt >>> 6) & 1) === 1);
+        setFunc(8, 8, ((fmt >>> 7) & 1) === 1);
+        setFunc(7, 8, ((fmt >>> 8) & 1) === 1);
+        for (let i = 9; i < 15; i++) setFunc(14 - i, 8, ((fmt >>> i) & 1) === 1);
+
+        for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, ((fmt >>> i) & 1) === 1);
+        for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, ((fmt >>> i) & 1) === 1);
+        setFunc(size - 8, 8, true);
+
+        return { size, modules };
+      }
+
+      return {
+        toSvg(text) {
+          const encoder = new TextEncoder();
+          const bytes = Array.from(encoder.encode(text));
+          const { size, modules } = encodeBytes(bytes);
+          const quiet = 2;
+          const total = size + quiet * 2;
+          let pathD = "";
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (modules[r][c]) {
+                pathD += `M${c + quiet},${r + quiet}h1v1h-1z`;
+              }
+            }
+          }
+          return `<svg viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="${total}" height="${total}" fill="#ffffff"/>
+            <path d="${pathD}" fill="#0f172a"/>
+          </svg>`;
+        }
+      };
+    })();
+
+    function formatTodayDate() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function getRegistry() {
+      const raw = localStorage.getItem(REGISTRY_KEY);
+      if (raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {}
+      }
+      const seeded = [];
+      localStorage.setItem(REGISTRY_KEY, JSON.stringify(seeded));
+      return seeded;
+    }
+
+    function saveRegistry(list) {
+      localStorage.setItem(REGISTRY_KEY, JSON.stringify(list));
+    }
+
+    function computeNextSerial() {
+      const reg = getRegistry();
+      let maxNum = 0;
+      reg.forEach(item => {
+        const m = String(item.serial || "").match(/BAC-(\d+)/i);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      const next = maxNum + 1;
+      return `BAC-${String(next).padStart(2, "0")}`;
+    }
+
+    function getInitials(str) {
+      const cleaned = (str || "").trim().replace(/[^a-zA-Z0-9\s]/g, "");
+      if (!cleaned) return "X";
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0][0].toUpperCase();
+      return parts.map(p => p[0].toUpperCase()).join("").slice(0, 3);
+    }
+
+    function computeUniqueId() {
+      const st = document.getElementById("stateCode").value || "BR";
+      const distVal = document.getElementById("district").value.trim();
+      const dist = distVal ? getInitials(distVal) : "DD";
+      const bwRaw = (document.getElementById("blockWard").value || "").trim();
+      const vilVal = document.getElementById("villageLocality").value.trim();
+      const vil = vilVal ? getInitials(vilVal) : "VV";
+      const pinDigits = (document.getElementById("pinCode").value || "").replace(/\D/g, "");
+      const pin2x2 = pinDigits.length >= 4 ? (pinDigits.slice(0, 2) + pinDigits.slice(-2)) : "0000";
+
+      if (currentAreaMode === "R") {
+        const blk = bwRaw ? getInitials(bwRaw) : "BB";
+        return `${st}-${dist}-${blk}-${pin2x2}R-${vil}`;
+      } else {
+        const wardDigits = bwRaw.replace(/\D/g, "");
+        const wardCode = wardDigits ? `W${wardDigits.padStart(2, "0")}` : (bwRaw ? `W${getInitials(bwRaw)}` : "W00");
+        return `${st}-${dist}-${wardCode}-${pin2x2}U-${vil}`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleLanguageChange(changedSource) {
+      const cardSel = document.getElementById("cardLangSelect");
+      const qrSel = document.getElementById("qrLangSelect");
+
+      if (changedSource === "card" && cardSel.value !== "en" && qrSel.value !== "en") {
+        qrSel.value = "en";
+        showToast("Mandatory English Rule: QR Language set to English.");
+      } else if (changedSource === "qr" && qrSel.value !== "en" && cardSel.value !== "en") {
+        cardSel.value = "en";
+        showToast("Mandatory English Rule: Card Language set to English.");
+      }
+
+      renderCard();
+    }
+
+    function getLocalizedValue(rawVal, overrideId, targetLang) {
+      if (targetLang === "en" || !rawVal || rawVal === "—") return rawVal;
+      const manual = document.getElementById("manualOverrideToggle").checked;
+      const ovVal = overrideId ? document.getElementById(overrideId).value.trim() : "";
+      if (manual && ovVal) return ovVal;
+      return transliterateText(rawVal, targetLang);
+    }
+
+    function buildCardMarkup() {
+      const cardLang = document.getElementById("cardLangSelect").value || "en";
+      const qrLang = document.getElementById("qrLangSelect").value || "en";
+      const tEn = I18N.en;
+      const tCard = I18N[cardLang] || tEn;
+      const tQr = I18N[qrLang] || tEn;
+
+      const rawName = document.getElementById("holderName").value.trim() || "—";
+      const rawPhone = document.getElementById("phoneNo").value.trim() || "—";
+      const rawVil = document.getElementById("villageLocality").value.trim() || "—";
+      const rawBlk = document.getElementById("blockWard").value.trim() || "—";
+      const rawDist = document.getElementById("district").value.trim() || "—";
+      const stateCode = document.getElementById("stateCode").value || "BR";
+      const stateNameEn = STATE_NAMES[stateCode] || stateCode;
+      const rawPin = document.getElementById("pinCode").value.trim() || "—";
+      const rawPs = document.getElementById("policeStation").value.trim() || "—";
+      const rawPo = document.getElementById("postOffice").value.trim() || "—";
+
+      const uniqueId = computeUniqueId();
+
+      let dispName, dispVil, dispBlk, dispDist, dispState, dispPs, dispPo;
+      let lblName, lblPhone, lblUid, lblLine1, lblLine2, lblDist, lblPin, lblPs, lblPo, taglineText, scanText, disclaimerText, issuedLabel;
+
+      if (cardLang === "en") {
+        dispName = rawName;
+        dispVil = rawVil;
+        dispBlk = rawBlk;
+        dispDist = rawDist;
+        dispState = stateNameEn;
+        dispPs = rawPs;
+        dispPo = rawPo;
+
+        lblUid = tEn.uid;
+        lblName = tEn.name;
+        lblPhone = tEn.phone;
+        lblLine1 = currentAreaMode === "R" ? tEn.village : tEn.locality;
+        lblLine2 = currentAreaMode === "R" ? tEn.block : tEn.ward;
+        lblDist = tEn.district;
+        lblPin = tEn.pin;
+        lblPs = tEn.ps;
+        lblPo = tEn.po;
+        taglineText = tEn.tagline;
+        scanText = tEn.scan;
+        disclaimerText = tEn.disclaimer;
+        issuedLabel = tEn.issued;
+      } else {
+        const locName = getLocalizedValue(rawName, "localNameOverride", cardLang);
+        const locVil = getLocalizedValue(rawVil, "localVillageOverride", cardLang);
+        const locBlk = getLocalizedValue(rawBlk, "localBlockOverride", cardLang);
+        const locDist = getLocalizedValue(rawDist, "localDistrictOverride", cardLang);
+        const locState = transliterateText(stateNameEn, cardLang);
+        const locPs = getLocalizedValue(rawPs, "localPsOverride", cardLang);
+        const locPo = getLocalizedValue(rawPo, "localPoOverride", cardLang);
+
+        dispName = rawName === "—" ? "—" : `${rawName} / ${locName}`;
+        dispVil = rawVil === "—" ? "—" : `${rawVil} / ${locVil}`;
+        dispBlk = rawBlk === "—" ? "—" : `${rawBlk} / ${locBlk}`;
+        dispDist = rawDist === "—" ? "—" : `${rawDist} / ${locDist}`;
+        dispState = `${stateNameEn} / ${locState}`;
+        dispPs = rawPs === "—" ? "—" : `${rawPs} / ${locPs}`;
+        dispPo = rawPo === "—" ? "—" : `${rawPo} / ${locPo}`;
+
+        lblUid = `${tEn.uid} / ${tCard.uid}`;
+        lblName = `${tEn.name} / ${tCard.name}`;
+        lblPhone = `${tEn.phone} / ${tCard.phone}`;
+        lblLine1 = currentAreaMode === "R" ? `${tEn.village} / ${tCard.village}` : `${tEn.locality} / ${tCard.locality}`;
+        lblLine2 = currentAreaMode === "R" ? `${tEn.block} / ${tCard.block}` : `${tEn.ward} / ${tCard.ward}`;
+        lblDist = `${tEn.district} / ${tCard.district}`;
+        lblPin = `${tEn.pin} / ${tCard.pin}`;
+        lblPs = `${tEn.ps} / ${tCard.ps}`;
+        lblPo = `${tEn.po} / ${tCard.po}`;
+        taglineText = tCard.tagline;
+        scanText = tCard.scan;
+        disclaimerText = tCard.disclaimer;
+        issuedLabel = `${tEn.issued} / ${tCard.issued}`;
+      }
+
+      const areaLabelEn = currentAreaMode === "R" ? "Rural (R)" : "Urban (U)";
+      const line1KeyEn = currentAreaMode === "R" ? "Village" : "Locality";
+      const line2KeyEn = currentAreaMode === "R" ? "Block" : "Ward";
+      const phonePayload = rawPhone === "—" ? "Not Provided" : rawPhone;
+
+      let qrPayloadLines = [
+        "BHARAT ADDRESS CARD",
+        `Serial: ${activeSerial}`,
+        `Unique ID: ${uniqueId}`,
+        `Name: ${rawName}`,
+        `Phone: ${phonePayload}`,
+        `Area: ${areaLabelEn}`,
+        `${line1KeyEn}: ${rawVil}`,
+        `${line2KeyEn}: ${rawBlk}`,
+        `District: ${rawDist} (${stateNameEn})`,
+        `PIN: ${rawPin}`,
+        `Ps.: ${rawPs}`,
+        `Po.: ${rawPo}`,
+        `Issued: ${activeIssuedDate}`
+      ];
+
+      if (qrLang !== "en") {
+        const qName = getLocalizedValue(rawName, "localNameOverride", qrLang);
+        const qVil = getLocalizedValue(rawVil, "localVillageOverride", qrLang);
+        const qBlk = getLocalizedValue(rawBlk, "localBlockOverride", qrLang);
+        const qDist = getLocalizedValue(rawDist, "localDistrictOverride", qrLang);
+        const qState = transliterateText(stateNameEn, qrLang);
+        const qPs = getLocalizedValue(rawPs, "localPsOverride", qrLang);
+        const qPo = getLocalizedValue(rawPo, "localPoOverride", qrLang);
+        const qLine1 = currentAreaMode === "R" ? tQr.village : tQr.locality;
+        const qLine2 = currentAreaMode === "R" ? tQr.block : tQr.ward;
+
+        qrPayloadLines = [
+          `[${LANG_NAMES[qrLang]}]`,
+          `${tQr.name}: ${qName}`,
+          `${qLine1}: ${qVil}`,
+          `${qLine2}: ${qBlk}`,
+          `${tQr.district}: ${qDist} (${qState})`,
+          `${tQr.pin}: ${rawPin}`,
+          `${tQr.ps}: ${qPs}`,
+          `${tQr.po}: ${qPo}`,
+          "---",
+          ...qrPayloadLines
+        ];
+      }
+
+      qrPayloadLines.push("Self-Declared Reference Only");
+      const qrSvg = QR_ENCODER.toSvg(qrPayloadLines.join("\n"));
+
+      return `
+        <div class="cr80-card">
+          <div class="cr80-tricolor">
+            <div class="tri-saffron"></div>
+            <div class="tri-white"></div>
+            <div class="tri-green"></div>
+          </div>
+
+          <div class="cr80-header">
+            <div class="cr80-header-left">
+              <div class="cr80-logo-box">
+                <svg viewBox="0 0 80 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 23 L38 5 L73 23" stroke="#111827" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M55 13 V6 H62 V17" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <div class="cr80-logo-text">BAC</div>
+              </div>
+              <div class="cr80-title-wrap">
+                <div class="cr80-main-title">BHARAT ADDRESS CARD</div>
+                <div class="cr80-tagline">${escapeHtml(taglineText)}</div>
+              </div>
+            </div>
+
+            <div class="cr80-header-right">
+              <div class="cr80-uid-label">${escapeHtml(lblUid)}</div>
+              <div class="cr80-uid-value">${escapeHtml(uniqueId)}</div>
+            </div>
+          </div>
+
+          <div class="cr80-identity-row">
+            <div>
+              <div class="cr80-field-label">${escapeHtml(lblName)}</div>
+              <div class="cr80-holder-name">${escapeHtml(dispName)}</div>
+            </div>
+            <div class="cr80-phone-wrap">
+              <div class="cr80-field-label">${escapeHtml(lblPhone)}</div>
+              <div class="cr80-phone-val">${escapeHtml(rawPhone)}</div>
+            </div>
+          </div>
+
+          <div class="cr80-body">
+            <div class="cr80-address-col">
+              <div class="cr80-addr-lines">
+                <div><span class="lbl">${escapeHtml(lblLine1)}:</span> ${escapeHtml(dispVil)}</div>
+                <div><span class="lbl">${escapeHtml(lblLine2)}:</span> ${escapeHtml(dispBlk)}</div>
+                <div><span class="lbl">${escapeHtml(lblDist)}:</span> ${escapeHtml(dispDist)} (${escapeHtml(dispState)})</div>
+                <div><span class="lbl">${escapeHtml(lblPin)}:</span> ${escapeHtml(rawPin)}</div>
+                <div><span class="lbl">${escapeHtml(lblPs)}</span> ${escapeHtml(dispPs)}</div>
+                <div><span class="lbl">${escapeHtml(lblPo)}</span> ${escapeHtml(dispPo)}</div>
+              </div>
+            </div>
+
+            <div class="cr80-qr-col">
+              <div class="cr80-qr-box">
+                ${qrSvg}
+              </div>
+              <div class="cr80-qr-caption">${escapeHtml(scanText)}</div>
+            </div>
+          </div>
+
+          <div class="cr80-footer">
+            <div class="cr80-disclaimer">${escapeHtml(disclaimerText)}</div>
+            <div class="cr80-serial-box">
+              <div class="cr80-serial-id">${escapeHtml(activeSerial)}</div>
+              <div class="cr80-issued-date">${escapeHtml(issuedLabel)}: ${escapeHtml(activeIssuedDate)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCard() {
+      const cardLang = document.getElementById("cardLangSelect").value || "en";
+      const qrLang = document.getElementById("qrLangSelect").value || "en";
+      const activeRegional = cardLang !== "en" ? cardLang : (qrLang !== "en" ? qrLang : "en");
+      const tCard = I18N[cardLang] || I18N.en;
+
+      document.getElementById("appSubTagline").textContent = tCard.tagline;
+      document.getElementById("activeLangStatus").textContent =
+        `Card: ${LANG_NAMES[cardLang]} • QR: ${LANG_NAMES[qrLang]}`;
+
+      const overrideBox = document.getElementById("overrideBox");
+      if (activeRegional === "en") {
+        overrideBox.style.display = "none";
+      } else {
+        overrideBox.style.display = "block";
+        document.getElementById("overrideBoxTitle").textContent =
+          `${LANG_NAMES[activeRegional]} Script Spelling (Auto / Manual Edit)`;
+      }
+
+      const markup = buildCardMarkup();
+      document.getElementById("liveCardSlot").innerHTML = markup;
+      if (document.getElementById("cardViewerModal").classList.contains("open")) {
+        document.getElementById("modalCardSlot").innerHTML = markup;
+      }
+    }
+
+    function setAreaMode(mode) {
+      currentAreaMode = mode;
+      document.getElementById("btnRural").classList.toggle("active", mode === "R");
+      document.getElementById("btnUrban").classList.toggle("active", mode === "U");
+
+      if (mode === "R") {
+        document.getElementById("lblVillageLocality").textContent = "Village *";
+        document.getElementById("lblBlockWard").textContent = "Block *";
+        document.getElementById("villageLocality").placeholder = "Enter village name";
+        document.getElementById("blockWard").placeholder = "Enter block name";
+      } else {
+        document.getElementById("lblVillageLocality").textContent = "Locality / Area *";
+        document.getElementById("lblBlockWard").textContent = "Ward No. *";
+        document.getElementById("villageLocality").placeholder = "Enter locality / area";
+        document.getElementById("blockWard").placeholder = "Enter ward no.";
+      }
+      renderCard();
+    }
+
+    function toggleManualOverride() {
+      const checked = document.getElementById("manualOverrideToggle").checked;
+      document.getElementById("manualFields").style.display = checked ? "grid" : "none";
+      renderCard();
+    }
+
+    async function lookupPinCode() {
+      const pin = document.getElementById("pinCode").value.trim();
+      const statusEl = document.getElementById("pinStatus");
+      if (!/^\d{6}$/.test(pin)) {
+        statusEl.textContent = "Please enter a valid 6-digit PIN code.";
+        return;
+      }
+      statusEl.textContent = "Looking up India Post PIN directory...";
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const data = await res.json();
+        if (Array.isArray(data) && data[0].Status === "Success" && data[0].PostOffice.length > 0) {
+          const poObj = data[0].PostOffice[0];
+          document.getElementById("district").value = poObj.District || document.getElementById("district").value;
+          document.getElementById("postOffice").value = poObj.Name || document.getElementById("postOffice").value;
+          if (poObj.Block && poObj.Block !== "NA" && currentAreaMode === "R") {
+            document.getElementById("blockWard").value = poObj.Block;
+          }
+          const matchedCode = Object.keys(STATE_NAMES).find(
+            k => STATE_NAMES[k].toLowerCase() === String(poObj.State || "").toLowerCase()
+          );
+          if (matchedCode) {
+            document.getElementById("stateCode").value = matchedCode;
+          }
+          statusEl.textContent = `Verified PIN ${pin}: ${poObj.Name}, ${poObj.District} (${poObj.State})`;
+          renderCard();
+          showToast(`PIN ${pin} details auto-filled`);
+        } else {
+          statusEl.textContent = "PIN not found online — manual entry preserved.";
+        }
+      } catch (err) {
+        statusEl.textContent = "Offline mode — manual entry active.";
+      }
+    }
+
+    async function syncNextSerialFromCloud() {
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=nextSerial`);
+        const data = await res.json();
+        if (data && data.nextSerial) {
+          activeSerial = data.nextSerial;
+          document.getElementById("nextSerialBadge").textContent = `Next Serial: ${data.nextSerial}`;
+          renderCard();
+        }
+      } catch (err) {}
+    }
+
+    async function submitCardOrder(e) {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const origBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving to Registry...";
+      }
+
+      const reg = getRegistry();
+      let serial = activeSerial || computeNextSerial();
+      const issued = formatTodayDate();
+      const uid = computeUniqueId();
+
+      const nameVal = document.getElementById("holderName").value.trim();
+      const phoneVal = document.getElementById("phoneNo").value.trim();
+      const vilVal = document.getElementById("villageLocality").value.trim();
+      const blkVal = document.getElementById("blockWard").value.trim();
+      const distVal = document.getElementById("district").value.trim();
+      const stateVal = document.getElementById("stateCode").value;
+      const stateFull = STATE_NAMES[stateVal] || stateVal;
+      const pinVal = document.getElementById("pinCode").value.trim();
+      const psVal = document.getElementById("policeStation").value.trim();
+      const poVal = document.getElementById("postOffice").value.trim();
+
+      const areaPrefix = currentAreaMode === "R" ? `Village: ${vilVal}, Block: ${blkVal}` : `Locality: ${vilVal}, Ward: ${blkVal}`;
+      const fullAddress = `${areaPrefix}, Dist: ${distVal} (${stateFull}), PIN: ${pinVal}, Ps.: ${psVal}, Po.: ${poVal}`;
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name: nameVal,
+            phone: phoneVal,
+            address: fullAddress,
+            uniqueId: uid,
+            issueDate: issued
+          })
+        });
+        const cloudRes = await res.json();
+        if (cloudRes && cloudRes.bacNo) {
+          serial = cloudRes.bacNo;
+        }
+      } catch (err) {}
+
+      const record = {
+        serial,
+        uniqueId: uid,
+        name: nameVal,
+        phone: phoneVal,
+        mode: currentAreaMode,
+        village: vilVal,
+        block: blkVal,
+        district: distVal,
+        state: stateVal,
+        pin: pinVal,
+        ps: psVal,
+        po: poVal,
+        cardLang: document.getElementById("cardLangSelect").value,
+        qrLang: document.getElementById("qrLangSelect").value,
+        issued
+      };
+
+      reg.push(record);
+      saveRegistry(reg);
+
+      activeSerial = serial;
+      activeIssuedDate = issued;
+      refreshRegistryUI();
+      renderCard();
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
+      }
+      showToast(`Registered ${serial} (${uid}) successfully!`);
+    }
+
+    function refreshRegistryUI() {
+      const reg = getRegistry();
+      const next = computeNextSerial();
+      document.getElementById("nextSerialBadge").textContent = `Next Serial: ${next}`;
+      document.getElementById("regCountLabel").textContent = `${reg.length} Registered`;
+
+      const tbody = document.getElementById("registryTableBody");
+      if (reg.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:12px;">No cards registered yet. Fill the form above to issue <strong>${escapeHtml(next)}</strong>.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = reg.slice().reverse().map(item => `
+        <tr style="cursor: pointer;" onclick="loadRegistryRecord('${escapeHtml(item.serial)}')" title="Click to preview ${escapeHtml(item.serial)}">
+          <td><strong>${escapeHtml(item.serial)}</strong></td>
+          <td><code>${escapeHtml(item.uniqueId)}</code></td>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.issued)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function loadRegistryRecord(serial) {
+      const reg = getRegistry();
+      const found = reg.find(r => r.serial === serial);
+      if (!found) return;
+      activeSerial = found.serial;
+      activeIssuedDate = found.issued;
+      setAreaMode(found.mode || "R");
+      document.getElementById("holderName").value = found.name || "";
+      document.getElementById("phoneNo").value = found.phone || "";
+      document.getElementById("villageLocality").value = found.village || "";
+      document.getElementById("blockWard").value = found.block || "";
+      document.getElementById("district").value = found.district || "";
+      document.getElementById("stateCode").value = found.state || "BR";
+      document.getElementById("pinCode").value = found.pin || "";
+      document.getElementById("policeStation").value = found.ps || "";
+      document.getElementById("postOffice").value = found.po || "";
+      if (found.cardLang) document.getElementById("cardLangSelect").value = found.cardLang;
+      if (found.qrLang) document.getElementById("qrLangSelect").value = found.qrLang;
+      renderCard();
+      showToast(`Loaded ${found.serial} into preview`);
+    }
+
+    function clearFormData() {
+      activeSerial = computeNextSerial();
+      activeIssuedDate = formatTodayDate();
+      setAreaMode("R");
+      document.getElementById("holderName").value = "";
+      document.getElementById("phoneNo").value = "";
+      document.getElementById("villageLocality").value = "";
+      document.getElementById("blockWard").value = "";
+      document.getElementById("district").value = "";
+      document.getElementById("pinCode").value = "";
+      document.getElementById("policeStation").value = "";
+      document.getElementById("postOffice").value = "";
+      document.getElementById("localNameOverride").value = "";
+      document.getElementById("localVillageOverride").value = "";
+      document.getElementById("localBlockOverride").value = "";
+      document.getElementById("localDistrictOverride").value = "";
+      document.getElementById("localPsOverride").value = "";
+      document.getElementById("localPoOverride").value = "";
+      document.getElementById("pinStatus").textContent = "Auto-extracts first 2 & last 2 digits for Unique ID.";
+      renderCard();
+    }
+
+    function openCardViewer() {
+      document.getElementById("modalCardSlot").innerHTML = buildCardMarkup();
+      document.getElementById("cardViewerModal").classList.add("open");
+    }
+
+    function closeCardViewer() {
+      document.getElementById("cardViewerModal").classList.remove("open");
+    }
+
+    function openVerifyModal() {
+      document.getElementById("verifySerialInput").value = "";
+      document.getElementById("verifyResultBox").className = "verify-result";
+      document.getElementById("verifyModal").classList.add("open");
+    }
+
+    function closeVerifyModal() {
+      document.getElementById("verifyModal").classList.remove("open");
+    }
+
+    async function runSerialVerification() {
+      const query = document.getElementById("verifySerialInput").value.trim().toUpperCase();
+      const box = document.getElementById("verifyResultBox");
+
+      if (!query) {
+        box.className = "verify-result invalid";
+        box.innerHTML = `<strong>Please enter a serial number (e.g., BAC-01).</strong>`;
+        return;
+      }
+
+      box.className = "verify-result valid";
+      box.innerHTML = `<strong>Checking registry...</strong>`;
+
+      const reg = getRegistry();
+      let isIssued = reg.some(r => String(r.serial || "").toUpperCase() === query);
+
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=verify&serial=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        if (data && typeof data.issued === "boolean") {
+          isIssued = data.issued;
+        }
+      } catch (err) {}
+
+      if (isIssued) {
+        box.className = "verify-result valid";
+        box.innerHTML = `<strong>✔ Card Issued</strong><br/>A Bharat Address Card is issued under serial <strong>${escapeHtml(query)}</strong>.`;
+      } else {
+        box.className = "verify-result invalid";
+        box.innerHTML = `<strong>✖ Not Issued</strong><br/>No Bharat Address Card is issued under serial <strong>${escapeHtml(query)}</strong>.`;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__bacToastTimer);
+      window.__bacToastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    document.getElementById("cardLangSelect").addEventListener("change", () => handleLanguageChange("card"));
+    document.getElementById("qrLangSelect").addEventListener("change", () => handleLanguageChange("qr"));
+
+    // Initialize
+    activeSerial = computeNextSerial();
+    refreshRegistryUI();
+    renderCard();
+    syncNextSerialFromCloud();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
