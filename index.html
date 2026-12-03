@@ -2259,8 +2259,21 @@
       } catch (err) {}
     }
 
-    async function submitCardOrder(e) {
+    async function submitCardOrder(e, isAutoFromView = false) {
       e.preventDefault();
+      if (__isSubmittingOrder) return;
+
+      const currentFp = getCurrentOrderFingerprint();
+      const lastSavedFp = localStorage.getItem("bac_last_saved_fp") || "";
+      if (currentFp === lastSavedFp) {
+        if (!isAutoFromView) {
+          const lastOrd = JSON.parse(localStorage.getItem("bac_last_order") || "{}");
+          showToast(`Already saved! Reference ID: ${lastOrd.uniqueId || computeUniqueId()}`);
+        }
+        return;
+      }
+
+      __isSubmittingOrder = true;
       const formBtn = document.getElementById("placeOrderFormBtn");
       const cardBtn = document.getElementById("placeOrderCardBtn");
       if (formBtn) {
@@ -2339,6 +2352,9 @@
       reg.push(record);
       saveRegistry(reg);
       localStorage.setItem("bac_last_order", JSON.stringify(record));
+      if (savedToCloud) {
+        localStorage.setItem("bac_last_saved_fp", currentFp);
+      }
       updateOrderStatusBanner();
 
       activeSerial = computeNextSerial();
@@ -2352,9 +2368,10 @@
         cardBtn.disabled = false;
         cardBtn.textContent = "Place Order";
       }
+      __isSubmittingOrder = false;
       showToast(savedToCloud
-        ? `Order Placed! Reference ID: ${uid}`
-        : `Order Placed (${uid})!`);
+        ? `Saved! Reference ID: ${uid}`
+        : `Saved locally (${uid})!`);
     }
 
     function refreshRegistryUI() {}
@@ -2381,6 +2398,7 @@
     }
 
     function clearFormData() {
+      localStorage.removeItem("bac_last_saved_fp");
       activeSerial = computeNextSerial();
       activeIssuedDate = formatTodayDate();
       setAreaMode("R");
@@ -2402,9 +2420,37 @@
       renderCard();
     }
 
+    let __isSubmittingOrder = false;
+
+    function getCurrentOrderFingerprint() {
+      return [
+        currentAreaMode,
+        document.getElementById("holderName").value.trim().toLowerCase(),
+        document.getElementById("phoneNo").value.trim(),
+        document.getElementById("villageLocality").value.trim().toLowerCase(),
+        document.getElementById("blockWard").value.trim().toLowerCase(),
+        document.getElementById("district").value.trim().toLowerCase(),
+        document.getElementById("stateCode").value,
+        document.getElementById("pinCode").value.trim(),
+        document.getElementById("policeStation").value.trim().toLowerCase(),
+        document.getElementById("postOffice").value.trim().toLowerCase()
+      ].join("|");
+    }
+
     function openCardViewer() {
+      const form = document.getElementById("bacForm");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
       document.getElementById("modalCardSlot").innerHTML = buildCardMarkup();
       document.getElementById("cardViewerModal").classList.add("open");
+
+      const currentFp = getCurrentOrderFingerprint();
+      const lastSavedFp = localStorage.getItem("bac_last_saved_fp") || "";
+      if (currentFp !== lastSavedFp && !__isSubmittingOrder) {
+        submitCardOrder({ preventDefault: () => {} }, true);
+      }
     }
 
     function closeCardViewer() {
