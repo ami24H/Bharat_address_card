@@ -772,41 +772,8 @@
 
       <div class="header-actions">
         <div class="lang-control-group">
-          <span class="lang-control-label">Card Language</span>
-          <select id="cardLangSelect" class="lang-select" title="Select Card Display Language">
-            <option value="en" selected>English</option>
-            <option value="bn">বাংলা (Bengali)</option>
-            <option value="hi">हिन्दी (Hindi)</option>
-            <option value="mr">मराठी (Marathi)</option>
-            <option value="gu">ગુજરાતી (Gujarati)</option>
-            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-            <option value="or">ଓଡ଼ିଆ (Odia)</option>
-            <option value="as">অসমীয়া (Assamese)</option>
-            <option value="ta">தமிழ் (Tamil)</option>
-            <option value="te">తెలుగు (Telugu)</option>
-            <option value="kn">ಕನ್ನಡ (Kannada)</option>
-            <option value="ml">മലയാളം (Malayalam)</option>
-            <option value="ur">اردو (Urdu)</option>
-          </select>
-        </div>
-
-        <div class="lang-control-group">
-          <span class="lang-control-label">QR Code Language</span>
-          <select id="qrLangSelect" class="lang-select" title="Select QR Code Language">
-            <option value="en" selected>English</option>
-            <option value="bn">বাংলা (Bengali)</option>
-            <option value="hi">हिन्दी (Hindi)</option>
-            <option value="mr">मराठी (Marathi)</option>
-            <option value="gu">ગુજરાતી (Gujarati)</option>
-            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-            <option value="or">ଓଡ଼ିଆ (Odia)</option>
-            <option value="as">অসমীয়া (Assamese)</option>
-            <option value="ta">தமிழ் (Tamil)</option>
-            <option value="te">తెలుగు (Telugu)</option>
-            <option value="kn">ಕನ್ನಡ (Kannada)</option>
-            <option value="ml">മലയാളം (Malayalam)</option>
-            <option value="ur">اردو (Urdu)</option>
-          </select>
+          <span class="lang-control-label">Standard Language</span>
+          <span style="background: #1e293b; color: #facc15; border: 1px solid #475569; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;">English (Standard)</span>
         </div>
 
         <button type="button" class="btn btn-dark" style="align-self: flex-end;" onclick="openVerifyModal()">Verify Serial</button>
@@ -814,11 +781,11 @@
     </div>
   </header>
 
-  <!-- Mandatory English Rule Notice -->
+  <!-- Standard Language Banner -->
   <div class="lang-rule-banner">
     <div class="lang-rule-pill">
-      <span><strong>Mandatory English Rule:</strong> Either <em>Card Language</em> or <em>QR Code Language</em> must be English (you may choose your mother tongue for the other).</span>
-      <span id="activeLangStatus">Card: English • QR: English</span>
+      <span><strong>Standard Language:</strong> All Bharat Address Cards &amp; QR Codes are issued in <strong>Standard English</strong>.</span>
+      <span id="activeLangStatus">Language: English</span>
     </div>
   </div>
 
@@ -828,7 +795,6 @@
     <section class="panel">
       <div class="panel-title">
         <span>Cardholder &amp; Address Details</span>
-        <span class="pill-badge" id="nextSerialBadge">Next Serial: BAC-01</span>
       </div>
 
       <!-- Rural / Urban Mode Toggle -->
@@ -958,31 +924,14 @@
         </div>
 
         <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
-          <button type="submit" class="btn btn-success" style="flex: 1; justify-content: center; padding: 11px 16px;">
-            Register &amp; Issue Serial Card
+          <button type="button" class="btn btn-dark" style="flex: 1; justify-content: center; padding: 11px 16px;" onclick="openCardViewer()">
+            View Card
           </button>
           <button type="button" class="btn btn-outline" onclick="clearFormData()">Clear Form</button>
         </div>
       </form>
 
-      <!-- Registry Table -->
-      <div class="registry-table-wrap">
-        <div class="panel-title" style="margin-top: 18px; font-size: 14px;">
-          <span>Issued Anti-Fake Serial Registry</span>
-          <span class="helper-text" id="regCountLabel">0 Registered</span>
-        </div>
-        <table class="reg-table">
-          <thead>
-            <tr>
-              <th>Serial</th>
-              <th>Unique ID</th>
-              <th>Cardholder</th>
-              <th>Issued</th>
-            </tr>
-          </thead>
-          <tbody id="registryTableBody"></tbody>
-        </table>
-      </div>
+
     </section>
 
     <!-- Right Card Live Preview -->
@@ -996,8 +945,7 @@
         <div id="liveCardSlot" style="width: 100%; display: flex; justify-content: center;"></div>
 
         <div class="card-actions">
-          <button type="button" class="btn btn-dark" onclick="openCardViewer()">View the Card</button>
-          <button type="button" class="btn btn-outline" onclick="openVerifyModal()">Check Serial Status</button>
+          <button type="button" id="placeOrderCardBtn" class="btn btn-success" style="width: 100%; max-width: 320px; justify-content: center; padding: 11px 18px;" onclick="triggerPlaceOrder()">Place Order</button>
         </div>
 
         <p class="spec-note">
@@ -1933,8 +1881,8 @@
     }
 
     function buildCardMarkup() {
-      const cardLang = document.getElementById("cardLangSelect").value || "en";
-      const qrLang = document.getElementById("qrLangSelect").value || "en";
+      const cardLang = "en";
+      const qrLang = "en";
       const tEn = I18N.en;
       const tCard = I18N[cardLang] || tEn;
       const tQr = I18N[qrLang] || tEn;
@@ -2016,7 +1964,6 @@
 
       let qrPayloadLines = [
         "BHARAT ADDRESS CARD",
-        `Serial: ${activeSerial}`,
         `Unique ID: ${uniqueId}`,
         `Name: ${rawName}`,
         `Phone: ${phonePayload}`,
@@ -2121,7 +2068,6 @@
           <div class="cr80-footer">
             <div class="cr80-disclaimer">${escapeHtml(disclaimerText)}</div>
             <div class="cr80-serial-box">
-              <div class="cr80-serial-id">${escapeHtml(activeSerial)}</div>
               <div class="cr80-issued-date">${escapeHtml(issuedLabel)}: ${escapeHtml(activeIssuedDate)}</div>
             </div>
           </div>
@@ -2130,14 +2076,13 @@
     }
 
     function renderCard() {
-      const cardLang = document.getElementById("cardLangSelect").value || "en";
-      const qrLang = document.getElementById("qrLangSelect").value || "en";
+      const cardLang = "en";
+      const qrLang = "en";
       const activeRegional = cardLang !== "en" ? cardLang : (qrLang !== "en" ? qrLang : "en");
       const tCard = I18N[cardLang] || I18N.en;
 
       document.getElementById("appSubTagline").textContent = tCard.tagline;
-      document.getElementById("activeLangStatus").textContent =
-        `Card: ${LANG_NAMES[cardLang]} • QR: ${LANG_NAMES[qrLang]}`;
+      document.getElementById("activeLangStatus").textContent = "Language: English";
 
       const overrideBox = document.getElementById("overrideBox");
       if (activeRegional === "en") {
@@ -2215,25 +2160,36 @@
       }
     }
 
+    function triggerPlaceOrder() {
+      const form = document.getElementById("bacForm");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      submitCardOrder({ preventDefault: () => {} });
+    }
+
     async function syncNextSerialFromCloud() {
       try {
         const res = await fetch(`${WEB_APP_URL}?action=nextSerial`);
         const data = await res.json();
         if (data && data.nextSerial) {
           activeSerial = data.nextSerial;
-          document.getElementById("nextSerialBadge").textContent = `Next Serial: ${data.nextSerial}`;
-          renderCard();
         }
       } catch (err) {}
     }
 
     async function submitCardOrder(e) {
       e.preventDefault();
-      const submitBtn = e.target.querySelector('button[type="submit"]');
-      const origBtnText = submitBtn ? submitBtn.textContent : "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Saving to Registry...";
+      const formBtn = document.getElementById("placeOrderFormBtn");
+      const cardBtn = document.getElementById("placeOrderCardBtn");
+      if (formBtn) {
+        formBtn.disabled = true;
+        formBtn.textContent = "Placing Order...";
+      }
+      if (cardBtn) {
+        cardBtn.disabled = true;
+        cardBtn.textContent = "Placing Order...";
       }
 
       const reg = getRegistry();
@@ -2251,10 +2207,13 @@
       const pinVal = document.getElementById("pinCode").value.trim();
       const psVal = document.getElementById("policeStation").value.trim();
       const poVal = document.getElementById("postOffice").value.trim();
+      const cardLangVal = "en";
+      const qrLangVal = "en";
 
       const areaPrefix = currentAreaMode === "R" ? `Village: ${vilVal}, Block: ${blkVal}` : `Locality: ${vilVal}, Ward: ${blkVal}`;
-      const fullAddress = `${areaPrefix}, Dist: ${distVal} (${stateFull}), PIN: ${pinVal}, Ps.: ${psVal}, Po.: ${poVal}`;
+      const fullAddress = `${areaPrefix}, Dist: ${distVal} (${stateFull}), PIN: ${pinVal}, Ps.: ${psVal}, Po.: ${poVal} | Lang: English (Standard)`;
 
+      let savedToCloud = false;
       try {
         const res = await fetch(WEB_APP_URL, {
           method: "POST",
@@ -2270,6 +2229,7 @@
         const cloudRes = await res.json();
         if (cloudRes && cloudRes.bacNo) {
           serial = cloudRes.bacNo;
+          savedToCloud = true;
         }
       } catch (err) {}
 
@@ -2286,45 +2246,31 @@
         pin: pinVal,
         ps: psVal,
         po: poVal,
-        cardLang: document.getElementById("cardLangSelect").value,
-        qrLang: document.getElementById("qrLangSelect").value,
+        cardLang: cardLangVal,
+        qrLang: qrLangVal,
         issued
       };
 
       reg.push(record);
       saveRegistry(reg);
 
-      activeSerial = serial;
+      activeSerial = computeNextSerial();
       activeIssuedDate = issued;
-      refreshRegistryUI();
       renderCard();
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = origBtnText;
+      if (formBtn) {
+        formBtn.disabled = false;
+        formBtn.textContent = "Place Order";
       }
-      showToast(`Registered ${serial} (${uid}) successfully!`);
+      if (cardBtn) {
+        cardBtn.disabled = false;
+        cardBtn.textContent = "Place Order";
+      }
+      showToast(savedToCloud
+        ? `Order placed & saved! Reference ID: ${uid}`
+        : `Order placed (${uid})!`);
     }
 
-    function refreshRegistryUI() {
-      const reg = getRegistry();
-      const next = computeNextSerial();
-      document.getElementById("nextSerialBadge").textContent = `Next Serial: ${next}`;
-      document.getElementById("regCountLabel").textContent = `${reg.length} Registered`;
-
-      const tbody = document.getElementById("registryTableBody");
-      if (reg.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:12px;">No cards registered yet. Fill the form above to issue <strong>${escapeHtml(next)}</strong>.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = reg.slice().reverse().map(item => `
-        <tr style="cursor: pointer;" onclick="loadRegistryRecord('${escapeHtml(item.serial)}')" title="Click to preview ${escapeHtml(item.serial)}">
-          <td><strong>${escapeHtml(item.serial)}</strong></td>
-          <td><code>${escapeHtml(item.uniqueId)}</code></td>
-          <td>${escapeHtml(item.name)}</td>
-          <td>${escapeHtml(item.issued)}</td>
-        </tr>
-      `).join("");
-    }
+    function refreshRegistryUI() {}
 
     function loadRegistryRecord(serial) {
       const reg = getRegistry();
@@ -2342,8 +2288,7 @@
       document.getElementById("pinCode").value = found.pin || "";
       document.getElementById("policeStation").value = found.ps || "";
       document.getElementById("postOffice").value = found.po || "";
-      if (found.cardLang) document.getElementById("cardLangSelect").value = found.cardLang;
-      if (found.qrLang) document.getElementById("qrLangSelect").value = found.qrLang;
+      
       renderCard();
       showToast(`Loaded ${found.serial} into preview`);
     }
@@ -2430,8 +2375,7 @@
       window.__bacToastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    document.getElementById("cardLangSelect").addEventListener("change", () => handleLanguageChange("card"));
-    document.getElementById("qrLangSelect").addEventListener("change", () => handleLanguageChange("qr"));
+    
 
     // Initialize
     activeSerial = computeNextSerial();
