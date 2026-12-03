@@ -753,6 +753,11 @@
       opacity: 1;
       transform: translateY(0);
     }
+    @media (max-width: 640px) {
+      #paymentRequestForm {
+        grid-template-columns: 1fr !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -776,6 +781,7 @@
           <span style="background: #1e293b; color: #facc15; border: 1px solid #475569; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;">English (Standard)</span>
         </div>
 
+        <button type="button" class="btn btn-outline" style="align-self: flex-end;" onclick="openHelpModal()">Help</button>
         <button type="button" class="btn btn-dark" style="align-self: flex-end;" onclick="openVerifyModal()">Verify Serial</button>
       </div>
     </div>
@@ -944,8 +950,12 @@
       <div class="cr80-stage">
         <div id="liveCardSlot" style="width: 100%; display: flex; justify-content: center;"></div>
 
-        <div class="card-actions">
-          <button type="button" id="placeOrderCardBtn" class="btn btn-success" style="width: 100%; max-width: 320px; justify-content: center; padding: 11px 18px;" onclick="triggerPlaceOrder()">Place Order</button>
+        <div class="card-actions" style="flex-direction: column; align-items: center; gap: 10px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%;">
+            <button type="button" id="placeOrderCardBtn" class="btn btn-success" style="flex: 1; min-width: 150px; max-width: 240px; justify-content: center; padding: 11px 18px;" onclick="triggerPlaceOrder()">Place Order</button>
+            <button type="button" id="cancelOrderCardBtn" class="btn btn-outline" style="flex: 1; min-width: 150px; max-width: 240px; justify-content: center; padding: 11px 18px; border-color: #ef4444; color: #b91c1c;" onclick="openCancelModal()">Cancel Order</button>
+          </div>
+          <div id="orderStatusBanner" style="display: none; width: 100%; max-width: 490px; background: #dcfce7; border: 1px solid #86efac; color: #14532d; padding: 9px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-align: center;"></div>
         </div>
 
         <p class="spec-note">
@@ -954,6 +964,31 @@
       </div>
     </section>
   </main>
+
+  <!-- Bottom Make Payment Section -->
+  <section style="max-width: 1220px; margin: 22px auto 0; padding: 0 16px;">
+    <div class="panel" style="border-top: 4px solid #138808;">
+      <div class="panel-title">
+        <span>Make Payment</span>
+        <span class="pill-badge" style="background: #dcfce7; color: #14532d;">QR Payment Request</span>
+      </div>
+      <p class="helper-text" style="margin-bottom: 14px; font-size: 12.5px;">
+        Submit your Name and Mobile/WhatsApp Number below. Our team will send you the payment QR code shortly.
+      </p>
+      <form id="paymentRequestForm" onsubmit="submitPaymentRequest(event)" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end;">
+        <div class="form-group">
+          <label for="payName">Full Name *</label>
+          <input type="text" id="payName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="payPhone">Phone / WhatsApp Number *</label>
+          <input type="tel" id="payPhone" placeholder="Enter mobile number" maxlength="15" required />
+        </div>
+        <button type="submit" id="paySubmitBtn" class="btn btn-success" style="padding: 10px 20px; justify-content: center;">Send</button>
+      </form>
+      <div id="paymentStatusMsg" style="display: none; margin-top: 12px; padding: 11px 14px; border-radius: 8px; background: #dcfce7; border: 1px solid #86efac; color: #14532d; font-size: 13.5px; font-weight: 700;"></div>
+    </div>
+  </section>
 
   <!-- Full-Screen View the Card Modal -->
   <div class="modal-backdrop" id="cardViewerModal" onclick="if(event.target===this) closeCardViewer()">
@@ -986,10 +1021,55 @@
     </div>
   </div>
 
+    <!-- Help Modal -->
+  <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-box">
+      <h3>Need Help?</h3>
+      <p class="helper-text" style="margin-bottom: 12px;">
+        Enter your Name and Phone Number below. Your help request will be saved directly and our team will reach out to you.
+      </p>
+      <form id="helpRequestForm" onsubmit="submitHelpRequest(event)" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group">
+          <label for="helpName">Name *</label>
+          <input type="text" id="helpName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="helpPhone">Phone Number *</label>
+          <input type="tel" id="helpPhone" placeholder="Enter your phone number" maxlength="15" required />
+        </div>
+        <div id="helpResultBox" class="verify-result"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
+          <button type="button" class="btn btn-outline" onclick="closeHelpModal()">Close</button>
+          <button type="submit" id="helpSubmitBtn" class="btn btn-success">Submit Help Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cancel Order Modal (24-Hour Limit) -->
+  <div class="modal-backdrop" id="cancelModal" onclick="if(event.target===this) closeCancelModal()">
+    <div class="modal-box">
+      <h3>Cancel Order (Within 24 Hours)</h3>
+      <p class="helper-text" style="margin-bottom: 12px;">
+        Orders can only be cancelled within <strong>24 hours</strong> of placing the order. After 24 hours, cancellation is disabled.
+      </p>
+      <div id="activeOrderCancelInfo" style="margin-bottom: 12px; padding: 10px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 12.5px;"></div>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label for="cancelLookupInput">Unique ID or Phone Number (if cancelling manually)</label>
+        <input type="text" id="cancelLookupInput" placeholder="e.g., BR-P-B-8001R-R or Phone Number" />
+      </div>
+      <div id="cancelResultBox" class="verify-result"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn btn-outline" onclick="closeCancelModal()">Close</button>
+        <button type="button" id="confirmCancelBtn" class="btn" style="background: #dc2626; color: #fff;" onclick="submitCancelOrder()">Confirm Cancel Order</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzA2THBjN1-7jmuebAejka6OSt8yME8RWZZ17Z56selMJjm1G0hed4Dx9nGZREqv_8Xzw/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxsGjGfiuPVhYQD8hr9du-vMO8re_CsVAvosVFLEmwEbYrIWAuWXyPlFPDR4Ewyh8xa/exec";
     const REGISTRY_KEY = "bac_registry_v5";
     let currentAreaMode = "R";
     let activeSerial = "BAC-01";
@@ -2214,11 +2294,13 @@
       const fullAddress = `${areaPrefix}, Dist: ${distVal} (${stateFull}), PIN: ${pinVal}, Ps.: ${psVal}, Po.: ${poVal} | Lang: English (Standard)`;
 
       let savedToCloud = false;
+      let orderTs = Date.now();
       try {
         const res = await fetch(WEB_APP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
+            action: "placeOrder",
             name: nameVal,
             phone: phoneVal,
             address: fullAddress,
@@ -2230,6 +2312,7 @@
         if (cloudRes && cloudRes.bacNo) {
           serial = cloudRes.bacNo;
           savedToCloud = true;
+          if (cloudRes.orderTimestamp) orderTs = cloudRes.orderTimestamp;
         }
       } catch (err) {}
 
@@ -2248,11 +2331,15 @@
         po: poVal,
         cardLang: cardLangVal,
         qrLang: qrLangVal,
-        issued
+        issued,
+        orderTimestamp: orderTs,
+        cancelled: false
       };
 
       reg.push(record);
       saveRegistry(reg);
+      localStorage.setItem("bac_last_order", JSON.stringify(record));
+      updateOrderStatusBanner();
 
       activeSerial = computeNextSerial();
       activeIssuedDate = issued;
@@ -2266,8 +2353,8 @@
         cardBtn.textContent = "Place Order";
       }
       showToast(savedToCloud
-        ? `Order placed & saved! Reference ID: ${uid}`
-        : `Order placed (${uid})!`);
+        ? `Order Placed! Reference ID: ${uid}`
+        : `Order Placed (${uid})!`);
     }
 
     function refreshRegistryUI() {}
@@ -2377,11 +2464,248 @@
 
     
 
+    function updateOrderStatusBanner() {
+      const banner = document.getElementById("orderStatusBanner");
+      const cancelBtn = document.getElementById("cancelOrderCardBtn");
+      if (!banner) return;
+      try {
+        const raw = localStorage.getItem("bac_last_order");
+        if (!raw) {
+          banner.style.display = "none";
+          return;
+        }
+        const ord = JSON.parse(raw);
+        const elapsed = Date.now() - Number(ord.orderTimestamp || 0);
+        const within24h = elapsed <= 86400000;
+
+        if (ord.cancelled) {
+          banner.style.display = "block";
+          banner.style.background = "#fee2e2";
+          banner.style.borderColor = "#fca5a5";
+          banner.style.color = "#7f1d1d";
+          banner.textContent = `Order Cancelled (${ord.uniqueId})`;
+          if (cancelBtn) {
+            cancelBtn.disabled = true;
+            cancelBtn.style.opacity = "0.55";
+          }
+        } else {
+          banner.style.display = "block";
+          banner.style.background = "#dcfce7";
+          banner.style.borderColor = "#86efac";
+          banner.style.color = "#14532d";
+          banner.textContent = within24h
+            ? `✔ Order Placed (${ord.uniqueId}) — Cancel available within 24 hours`
+            : `✔ Order Placed (${ord.uniqueId}) — 24-hour cancellation window closed`;
+          if (cancelBtn) {
+            cancelBtn.disabled = !within24h;
+            cancelBtn.style.opacity = within24h ? "1" : "0.55";
+          }
+        }
+      } catch (e) {}
+    }
+
+    function openCancelModal() {
+      const infoBox = document.getElementById("activeOrderCancelInfo");
+      const resBox = document.getElementById("cancelResultBox");
+      const confirmBtn = document.getElementById("confirmCancelBtn");
+      const lookupInput = document.getElementById("cancelLookupInput");
+      resBox.className = "verify-result";
+      confirmBtn.disabled = false;
+
+      let lastOrd = null;
+      try {
+        lastOrd = JSON.parse(localStorage.getItem("bac_last_order") || "null");
+      } catch (e) {}
+
+      if (lastOrd && !lastOrd.cancelled) {
+        const elapsed = Date.now() - Number(lastOrd.orderTimestamp || 0);
+        const remainingMs = 86400000 - elapsed;
+        if (remainingMs <= 0) {
+          infoBox.innerHTML = `<strong style="color:#b91c1c;">24 Hours Expired:</strong> Your last order (<strong>${escapeHtml(lastOrd.uniqueId)}</strong>) was placed more than 24 hours ago and can no longer be cancelled.`;
+          confirmBtn.disabled = true;
+        } else {
+          const hrsLeft = Math.ceil(remainingMs / 3600000);
+          infoBox.innerHTML = `<strong>Active Order:</strong> ${escapeHtml(lastOrd.name)} (${escapeHtml(lastOrd.uniqueId)})<br/><span style="color:#15803d;">Time remaining to cancel: ~${hrsLeft} hour(s)</span>`;
+          lookupInput.value = lastOrd.uniqueId || "";
+        }
+      } else {
+        infoBox.innerHTML = `Enter the <strong>Unique ID</strong> or <strong>Phone Number</strong> of an order placed within the last 24 hours.`;
+        lookupInput.value = "";
+      }
+
+      document.getElementById("cancelModal").classList.add("open");
+    }
+
+    function closeCancelModal() {
+      document.getElementById("cancelModal").classList.remove("open");
+    }
+
+    async function submitCancelOrder() {
+      const resBox = document.getElementById("cancelResultBox");
+      const confirmBtn = document.getElementById("confirmCancelBtn");
+      const query = document.getElementById("cancelLookupInput").value.trim();
+
+      let lastOrd = null;
+      try {
+        lastOrd = JSON.parse(localStorage.getItem("bac_last_order") || "null");
+      } catch (e) {}
+
+      const reg = getRegistry();
+      let matched = null;
+      if (lastOrd && (!query || query.toUpperCase() === String(lastOrd.uniqueId || "").toUpperCase() || query === String(lastOrd.phone || ""))) {
+        matched = lastOrd;
+      } else if (query) {
+        matched = reg.slice().reverse().find(r =>
+          String(r.uniqueId || "").toUpperCase() === query.toUpperCase() ||
+          String(r.phone || "") === query
+        );
+      }
+
+      if (!matched && !query) {
+        resBox.className = "verify-result invalid";
+        resBox.innerHTML = `<strong>Please enter your Unique ID or Phone Number.</strong>`;
+        return;
+      }
+
+      if (matched && matched.orderTimestamp && (Date.now() - Number(matched.orderTimestamp)) > 86400000) {
+        resBox.className = "verify-result invalid";
+        resBox.innerHTML = `<strong>✖ Cannot Cancel:</strong> More than 24 hours have passed since this order was placed.`;
+        return;
+      }
+
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Cancelling...";
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "cancelOrder",
+            bacNo: matched ? matched.serial : "",
+            uniqueId: matched ? matched.uniqueId : query,
+            phone: matched ? matched.phone : query,
+            orderTimestamp: matched ? matched.orderTimestamp : 0
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === "ok") {
+          if (lastOrd) {
+            lastOrd.cancelled = true;
+            localStorage.setItem("bac_last_order", JSON.stringify(lastOrd));
+            updateOrderStatusBanner();
+          }
+          resBox.className = "verify-result valid";
+          resBox.innerHTML = `<strong>✔ Order Cancelled:</strong> Your order has been cancelled and updated in the registry.`;
+          showToast("Order Cancelled");
+        } else {
+          resBox.className = "verify-result invalid";
+          resBox.innerHTML = `<strong>✖ ${escapeHtml((data && data.message) || "Unable to cancel order.")}</strong>`;
+        }
+      } catch (err) {
+        resBox.className = "verify-result invalid";
+        resBox.innerHTML = `<strong>Network error. Please check connection and try again.</strong>`;
+      }
+
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = "Confirm Cancel Order";
+    }
+
+    function openHelpModal() {
+      document.getElementById("helpName").value = document.getElementById("holderName").value.trim() || "";
+      document.getElementById("helpPhone").value = document.getElementById("phoneNo").value.trim() || "";
+      document.getElementById("helpResultBox").className = "verify-result";
+      document.getElementById("helpModal").classList.add("open");
+    }
+
+    function closeHelpModal() {
+      document.getElementById("helpModal").classList.remove("open");
+    }
+
+    async function submitHelpRequest(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("helpName").value.trim();
+      const phoneVal = document.getElementById("helpPhone").value.trim();
+      const btn = document.getElementById("helpSubmitBtn");
+      const resBox = document.getElementById("helpResultBox");
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "help",
+            name: nameVal,
+            phone: phoneVal
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === "ok") {
+          resBox.className = "verify-result valid";
+          resBox.innerHTML = `<strong>✔ Help Request Submitted!</strong><br/>Our support team has received your details and will contact you soon.`;
+          document.getElementById("helpRequestForm").reset();
+          showToast("Help request saved!");
+        } else {
+          resBox.className = "verify-result invalid";
+          resBox.innerHTML = `<strong>Error saving help request. Please try again.</strong>`;
+        }
+      } catch (err) {
+        resBox.className = "verify-result invalid";
+        resBox.innerHTML = `<strong>Network error. Please check your internet connection.</strong>`;
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Submit Help Request";
+    }
+
+    async function submitPaymentRequest(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("payName").value.trim();
+      const phoneVal = document.getElementById("payPhone").value.trim();
+      const btn = document.getElementById("paySubmitBtn");
+      const statusBox = document.getElementById("paymentStatusMsg");
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "payment",
+            name: nameVal,
+            phone: phoneVal
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === "ok") {
+          statusBox.style.display = "block";
+          statusBox.textContent = "✔ Company will contact soon.";
+          document.getElementById("paymentRequestForm").reset();
+          showToast("Company will contact soon.");
+        } else {
+          statusBox.style.display = "block";
+          statusBox.textContent = "Unable to submit right now. Please try again.";
+        }
+      } catch (err) {
+        statusBox.style.display = "block";
+        statusBox.textContent = "Network error. Please check your connection.";
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Send";
+    }
+
     // Initialize
     activeSerial = computeNextSerial();
     refreshRegistryUI();
     renderCard();
     syncNextSerialFromCloud();
+    updateOrderStatusBanner();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
