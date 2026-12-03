@@ -1069,7 +1069,7 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxsGjGfiuPVhYQD8hr9du-vMO8re_CsVAvosVFLEmwEbYrIWAuWXyPlFPDR4Ewyh8xa/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwQ1-IcfiOYe7yiU6yaaX65QX-YIlgb20_x1DyWRFeXAfuUyj60y2lpNL7aeMGXGsDu/exec";
     const REGISTRY_KEY = "bac_registry_v5";
     let currentAreaMode = "R";
     let activeSerial = "BAC-01";
@@ -2639,7 +2639,9 @@
           body: JSON.stringify({
             action: "help",
             name: nameVal,
-            phone: phoneVal
+            phone: phoneVal,
+            uniqueId: (JSON.parse(localStorage.getItem("bac_last_order") || "{}").uniqueId || ""),
+            bacNo: (JSON.parse(localStorage.getItem("bac_last_order") || "{}").serial || "")
           })
         });
         const data = await res.json();
@@ -2678,7 +2680,9 @@
           body: JSON.stringify({
             action: "payment",
             name: nameVal,
-            phone: phoneVal
+            phone: phoneVal,
+            uniqueId: (JSON.parse(localStorage.getItem("bac_last_order") || "{}").uniqueId || ""),
+            bacNo: (JSON.parse(localStorage.getItem("bac_last_order") || "{}").serial || "")
           })
         });
         const data = await res.json();
