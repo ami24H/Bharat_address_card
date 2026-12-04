@@ -781,6 +781,7 @@
           <span style="background: #1e293b; color: #facc15; border: 1px solid #475569; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;">English (Standard)</span>
         </div>
 
+        <button type="button" id="installAppBtn" class="btn btn-success" style="align-self: flex-end;" onclick="triggerInstallApp()">Install App</button>
         <button type="button" class="btn btn-outline" style="align-self: flex-end;" onclick="openHelpModal()">Help</button>
         <button type="button" class="btn btn-dark" style="align-self: flex-end;" onclick="openVerifyModal()">Verify Serial</button>
       </div>
@@ -965,24 +966,24 @@
     </section>
   </main>
 
-  <!-- Bottom Make Payment Section -->
-  <section style="max-width: 1220px; margin: 22px auto 0; padding: 0 16px;">
+  <!-- Bottom Donation Section -->
+  <section id="donationSection" style="max-width: 1220px; margin: 22px auto 0; padding: 0 16px;">
     <div class="panel" style="border-top: 4px solid #138808;">
       <div class="panel-title">
-        <span>Make Payment</span>
-        <span class="pill-badge" style="background: #dcfce7; color: #14532d;">QR Payment Request</span>
+        <span>Donation</span>
+        <span class="pill-badge" style="background: #dcfce7; color: #14532d;">UPI / QR Donation</span>
       </div>
       <p class="helper-text" style="margin-bottom: 14px; font-size: 12.5px;">
-        Submit your Name and Mobile/WhatsApp Number below. Our team will send you the payment QR code shortly.
+        Enter your Full Name and UPI ID / UPI Number below. QR code will be sent to complete payment.
       </p>
       <form id="paymentRequestForm" onsubmit="submitPaymentRequest(event)" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end;">
         <div class="form-group">
           <label for="payName">Full Name *</label>
-          <input type="text" id="payName" placeholder="Enter your name" required />
+          <input type="text" id="payName" placeholder="Enter your full name" required />
         </div>
         <div class="form-group">
-          <label for="payPhone">Phone / WhatsApp Number *</label>
-          <input type="tel" id="payPhone" placeholder="Enter mobile number" maxlength="15" required />
+          <label for="payPhone">UPI ID / UPI Number *</label>
+          <input type="text" id="payPhone" placeholder="e.g., name@upi or 9876543210" maxlength="60" required />
         </div>
         <button type="submit" id="paySubmitBtn" class="btn btn-success" style="padding: 10px 20px; justify-content: center;">Send</button>
       </form>
@@ -993,8 +994,11 @@
   <!-- Full-Screen View the Card Modal -->
   <div class="modal-backdrop" id="cardViewerModal" onclick="if(event.target===this) closeCardViewer()">
     <div class="modal-card-viewer">
-      <div id="modalCardSlot" style="width: 100%; display: flex; justify-content: center;"></div>
-      <p style="color: #cbd5e1; font-size: 13px; text-align: center;">
+      <div id="modalCardSlot" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px;"></div>
+      <p style="color: #facc15; font-size: 13px; font-weight: 700; text-align: center;">
+        Long-press the card image to Download / Save Image
+      </p>
+      <p style="color: #cbd5e1; font-size: 12px; text-align: center;">
         CR80 Wallet Card Standard • 85.6 × 54 mm (1011 × 638 px Horizontal)
       </p>
       <button type="button" class="btn btn-dark" style="padding: 10px 22px; border-radius: 999px;" onclick="closeCardViewer()">
@@ -1069,7 +1073,7 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwQ1-IcfiOYe7yiU6yaaX65QX-YIlgb20_x1DyWRFeXAfuUyj60y2lpNL7aeMGXGsDu/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwjw_TI36DlKhuBGp5qH9HjsbaJrlZb4f-lewr565Lxa0sgqEZiROYFgKcsPMoJ6gg/exec";
     const REGISTRY_KEY = "bac_registry_v5";
     let currentAreaMode = "R";
     let activeSerial = "BAC-01";
@@ -2437,14 +2441,212 @@
       ].join("|");
     }
 
+    async function renderLongPressCardImage() {
+      const slot = document.getElementById("modalCardSlot");
+      const uid = computeUniqueId();
+      const holder = (document.getElementById("holderName").value.trim() || "Cardholder").replace(/[^a-zA-Z0-9_-]/g, "_");
+      slot.innerHTML = `<div style="color:#e2e8f0;font-size:13px;padding:18px;">Preparing downloadable card image...</div>`;
+
+      const tempWrap = document.createElement("div");
+      tempWrap.style.position = "fixed";
+      tempWrap.style.left = "-9999px";
+      tempWrap.style.top = "0";
+      tempWrap.style.width = "1011px";
+      tempWrap.innerHTML = buildCardMarkup().replace("max-width: 540px;", "max-width: 1011px; width: 1011px;");
+      document.body.appendChild(tempWrap);
+
+      try {
+        const cardEl = tempWrap.querySelector(".cr80-card");
+        const rect = { width: 1011, height: 638 };
+        const canvas = document.createElement("canvas");
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        const ctx = canvas.getContext("2d");
+
+        // Extract inline SVG QR from tempWrap
+        const qrSvgEl = tempWrap.querySelector(".cr80-qr-box svg");
+        let qrImg = null;
+        if (qrSvgEl) {
+          const svgStr = new XMLSerializer().serializeToString(qrSvgEl);
+          const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+          const svgUrl = URL.createObjectURL(svgBlob);
+          qrImg = await new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => { URL.revokeObjectURL(svgUrl); resolve(img); };
+            img.onerror = () => { URL.revokeObjectURL(svgUrl); resolve(null); };
+            img.src = svgUrl;
+          });
+        }
+
+        const rawName = document.getElementById("holderName").value.trim() || "—";
+        const rawPhone = document.getElementById("phoneNo").value.trim() || "—";
+        const rawVil = document.getElementById("villageLocality").value.trim() || "—";
+        const rawBlk = document.getElementById("blockWard").value.trim() || "—";
+        const rawDist = document.getElementById("district").value.trim() || "—";
+        const stCode = document.getElementById("stateCode").value || "BR";
+        const stName = STATE_NAMES[stCode] || stCode;
+        const rawPin = document.getElementById("pinCode").value.trim() || "—";
+        const rawPs = document.getElementById("policeStation").value.trim() || "—";
+        const rawPo = document.getElementById("postOffice").value.trim() || "—";
+        const tagline = (I18N.en && I18N.en.tagline) || "Urban & Rural: All India Address Reference";
+
+        // Card background
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 1011, 638);
+
+        // Top Tricolor Bar
+        ctx.fillStyle = "#FF9933";
+        ctx.fillRect(0, 0, 337, 15);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(337, 0, 337, 15);
+        ctx.fillStyle = "#138808";
+        ctx.fillRect(674, 0, 337, 15);
+
+        // Dark Header
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(0, 15, 1011, 128);
+
+        // Yellow BAC Box
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.roundRect(32, 34, 118, 90, 10);
+        ctx.fill();
+
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(46, 74);
+        ctx.lineTo(91, 46);
+        ctx.lineTo(136, 74);
+        ctx.stroke();
+
+        ctx.fillStyle = "#111827";
+        ctx.font = "900 28px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("BAC", 91, 112);
+
+        // Header Title & Tagline
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 35px sans-serif";
+        ctx.fillText("BHARAT ADDRESS CARD", 170, 74);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "600 19px sans-serif";
+        ctx.fillText(tagline, 170, 108);
+
+        // Header Right Unique ID
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 17px sans-serif";
+        ctx.fillText("UNIQUE ID", 978, 62);
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 25px monospace";
+        ctx.fillText(uid, 978, 96);
+
+        // Identity Row
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#64748b";
+        ctx.font = "800 16px sans-serif";
+        ctx.fillText("CARDHOLDER NAME", 34, 174);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "800 29px sans-serif";
+        ctx.fillText(rawName, 34, 210);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#64748b";
+        ctx.font = "800 16px sans-serif";
+        ctx.fillText("PHONE", 977, 174);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "800 28px sans-serif";
+        ctx.fillText(rawPhone, 977, 210);
+
+        // Divider
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(34, 232);
+        ctx.lineTo(977, 232);
+        ctx.stroke();
+
+        // Address Lines (Left)
+        ctx.textAlign = "left";
+        ctx.font = "700 24px sans-serif";
+        const l1Label = currentAreaMode === "R" ? "Village: " : "Locality: ";
+        const l2Label = currentAreaMode === "R" ? "Block: " : "Ward: ";
+        const addrLines = [
+          [l1Label, rawVil],
+          [l2Label, rawBlk],
+          ["District: ", `${rawDist} (${stName})`],
+          ["Pin: ", rawPin],
+          ["Ps. ", rawPs],
+          ["Po. ", rawPo]
+        ];
+        let yPos = 272;
+        addrLines.forEach(([k, v]) => {
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "800 24px sans-serif";
+          ctx.fillText(k, 34, yPos);
+          const kw = ctx.measureText(k).width;
+          ctx.fillStyle = "#1e293b";
+          ctx.font = "700 24px sans-serif";
+          ctx.fillText(String(v || "—").slice(0, 44), 34 + kw, yPos);
+          yPos += 43;
+        });
+
+        // QR Box (Right)
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(730, 250, 235, 235, 12);
+        ctx.stroke();
+        if (qrImg) {
+          ctx.drawImage(qrImg, 738, 258, 219, 219);
+        }
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#475569";
+        ctx.font = "700 16px sans-serif";
+        ctx.fillText("Scan QR for Digital Address", 847, 508);
+
+        // Footer
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(0, 566, 1011, 72);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.moveTo(0, 566);
+        ctx.lineTo(1011, 566);
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#334155";
+        ctx.font = "700 18px sans-serif";
+        ctx.fillText("Self-Declared Reference Only — Not Issued by Govt.", 34, 608);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#475569";
+        ctx.font = "700 17px sans-serif";
+        ctx.fillText(`Issued: ${activeIssuedDate}`, 977, 608);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        slot.innerHTML = `<img src="${dataUrl}" alt="Bharat Address Card - ${escapeHtml(uid)}" style="width:100%;max-width:680px;aspect-ratio:1011/638;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.5);display:block;-webkit-user-select:none;user-select:none;" />`;
+      } catch (err) {
+        slot.innerHTML = buildCardMarkup();
+      } finally {
+        document.body.removeChild(tempWrap);
+      }
+    }
+
     function openCardViewer() {
       const form = document.getElementById("bacForm");
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      document.getElementById("modalCardSlot").innerHTML = buildCardMarkup();
       document.getElementById("cardViewerModal").classList.add("open");
+      renderLongPressCardImage();
 
       const currentFp = getCurrentOrderFingerprint();
       const lastSavedFp = localStorage.getItem("bac_last_saved_fp") || "";
@@ -2455,6 +2657,24 @@
 
     function closeCardViewer() {
       document.getElementById("cardViewerModal").classList.remove("open");
+    }
+
+    let __deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      __deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    async function triggerInstallApp() {
+      if (__deferredInstallPrompt) {
+        __deferredInstallPrompt.prompt();
+        await __deferredInstallPrompt.userChoice;
+        __deferredInstallPrompt = null;
+      } else {
+        showToast("Browser menu (⋮) → Install app / Add to Home screen");
+      }
     }
 
     function openVerifyModal() {
@@ -2712,7 +2932,7 @@
     async function submitPaymentRequest(e) {
       e.preventDefault();
       const nameVal = document.getElementById("payName").value.trim();
-      const phoneVal = document.getElementById("payPhone").value.trim();
+      const upiVal = document.getElementById("payPhone").value.trim();
       const btn = document.getElementById("paySubmitBtn");
       const statusBox = document.getElementById("paymentStatusMsg");
 
@@ -2724,9 +2944,10 @@
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
-            action: "payment",
+            action: "donation",
             name: nameVal,
-            phone: phoneVal,
+            upi: upiVal,
+            phone: upiVal,
             uniqueId: (JSON.parse(localStorage.getItem("bac_last_order") || "{}").uniqueId || ""),
             bacNo: (JSON.parse(localStorage.getItem("bac_last_order") || "{}").serial || "")
           })
@@ -2734,9 +2955,9 @@
         const data = await res.json();
         if (data && data.status === "ok") {
           statusBox.style.display = "block";
-          statusBox.textContent = "✔ Company will contact soon.";
+          statusBox.textContent = "✔ Donation request saved. QR will be sent shortly.";
           document.getElementById("paymentRequestForm").reset();
-          showToast("Company will contact soon.");
+          showToast("Donation request saved!");
         } else {
           statusBox.style.display = "block";
           statusBox.textContent = "Unable to submit right now. Please try again.";
