@@ -2441,10 +2441,34 @@
       ].join("|");
     }
 
+    let __activeCardBlobUrl = null;
+
+    function revokeActiveCardBlobUrl() {
+      if (__activeCardBlobUrl) {
+        try { URL.revokeObjectURL(__activeCardBlobUrl); } catch (e) {}
+        __activeCardBlobUrl = null;
+      }
+    }
+
+    function drawRoundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
     async function renderLongPressCardImage() {
       const slot = document.getElementById("modalCardSlot");
       const uid = computeUniqueId();
-      const holder = (document.getElementById("holderName").value.trim() || "Cardholder").replace(/[^a-zA-Z0-9_-]/g, "_");
+      revokeActiveCardBlobUrl();
       slot.innerHTML = `<div style="color:#e2e8f0;font-size:13px;padding:18px;">Preparing downloadable card image...</div>`;
 
       const tempWrap = document.createElement("div");
@@ -2456,14 +2480,11 @@
       document.body.appendChild(tempWrap);
 
       try {
-        const cardEl = tempWrap.querySelector(".cr80-card");
-        const rect = { width: 1011, height: 638 };
         const canvas = document.createElement("canvas");
-        canvas.width = rect.width;
-        canvas.height = rect.height;
+        canvas.width = 1011;
+        canvas.height = 638;
         const ctx = canvas.getContext("2d");
 
-        // Extract inline SVG QR from tempWrap
         const qrSvgEl = tempWrap.querySelector(".cr80-qr-box svg");
         let qrImg = null;
         if (qrSvgEl) {
@@ -2490,11 +2511,9 @@
         const rawPo = document.getElementById("postOffice").value.trim() || "—";
         const tagline = (I18N.en && I18N.en.tagline) || "Urban & Rural: All India Address Reference";
 
-        // Card background
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, 1011, 638);
 
-        // Top Tricolor Bar
         ctx.fillStyle = "#FF9933";
         ctx.fillRect(0, 0, 337, 15);
         ctx.fillStyle = "#FFFFFF";
@@ -2502,14 +2521,11 @@
         ctx.fillStyle = "#138808";
         ctx.fillRect(674, 0, 337, 15);
 
-        // Dark Header
         ctx.fillStyle = "#111827";
         ctx.fillRect(0, 15, 1011, 128);
 
-        // Yellow BAC Box
         ctx.fillStyle = "#facc15";
-        ctx.beginPath();
-        ctx.roundRect(32, 34, 118, 90, 10);
+        drawRoundRectPath(ctx, 32, 34, 118, 90, 10);
         ctx.fill();
 
         ctx.strokeStyle = "#111827";
@@ -2525,7 +2541,6 @@
         ctx.textAlign = "center";
         ctx.fillText("BAC", 91, 112);
 
-        // Header Title & Tagline
         ctx.textAlign = "left";
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "900 35px sans-serif";
@@ -2535,7 +2550,6 @@
         ctx.font = "600 19px sans-serif";
         ctx.fillText(tagline, 170, 108);
 
-        // Header Right Unique ID
         ctx.textAlign = "right";
         ctx.fillStyle = "#cbd5e1";
         ctx.font = "700 17px sans-serif";
@@ -2545,7 +2559,6 @@
         ctx.font = "800 25px monospace";
         ctx.fillText(uid, 978, 96);
 
-        // Identity Row
         ctx.textAlign = "left";
         ctx.fillStyle = "#64748b";
         ctx.font = "800 16px sans-serif";
@@ -2564,7 +2577,6 @@
         ctx.font = "800 28px sans-serif";
         ctx.fillText(rawPhone, 977, 210);
 
-        // Divider
         ctx.strokeStyle = "#cbd5e1";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -2572,9 +2584,7 @@
         ctx.lineTo(977, 232);
         ctx.stroke();
 
-        // Address Lines (Left)
         ctx.textAlign = "left";
-        ctx.font = "700 24px sans-serif";
         const l1Label = currentAreaMode === "R" ? "Village: " : "Locality: ";
         const l2Label = currentAreaMode === "R" ? "Block: " : "Ward: ";
         const addrLines = [
@@ -2597,11 +2607,9 @@
           yPos += 43;
         });
 
-        // QR Box (Right)
         ctx.strokeStyle = "#cbd5e1";
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(730, 250, 235, 235, 12);
+        drawRoundRectPath(ctx, 730, 250, 235, 235, 12);
         ctx.stroke();
         if (qrImg) {
           ctx.drawImage(qrImg, 738, 258, 219, 219);
@@ -2611,7 +2619,6 @@
         ctx.font = "700 16px sans-serif";
         ctx.fillText("Scan QR for Digital Address", 847, 508);
 
-        // Footer
         ctx.fillStyle = "#f8fafc";
         ctx.fillRect(0, 566, 1011, 72);
         ctx.strokeStyle = "#e2e8f0";
@@ -2630,8 +2637,9 @@
         ctx.font = "700 17px sans-serif";
         ctx.fillText(`Issued: ${activeIssuedDate}`, 977, 608);
 
-        const dataUrl = canvas.toDataURL("image/png");
-        slot.innerHTML = `<img src="${dataUrl}" alt="Bharat Address Card - ${escapeHtml(uid)}" style="width:100%;max-width:680px;aspect-ratio:1011/638;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.5);display:block;-webkit-user-select:none;user-select:none;" />`;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        const imgSrc = blob ? (__activeCardBlobUrl = URL.createObjectURL(blob)) : canvas.toDataURL("image/png");
+        slot.innerHTML = `<img src="${imgSrc}" alt="Bharat Address Card - ${escapeHtml(uid)}" style="width:100%;max-width:680px;aspect-ratio:1011/638;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.5);display:block;-webkit-touch-callout:default;-webkit-user-select:none;user-select:none;" />`;
       } catch (err) {
         slot.innerHTML = buildCardMarkup();
       } finally {
@@ -2657,6 +2665,7 @@
 
     function closeCardViewer() {
       document.getElementById("cardViewerModal").classList.remove("open");
+      revokeActiveCardBlobUrl();
     }
 
     let __deferredInstallPrompt = null;
